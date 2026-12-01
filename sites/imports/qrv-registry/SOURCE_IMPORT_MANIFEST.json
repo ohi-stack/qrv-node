@@ -1,0 +1,211 @@
+{
+  "sourceRepository": "ohi-stack/qrv-registry",
+  "sourceCommit": "144a85413c90e67c818e095a5cb3164b44928174",
+  "trackedSourceFileCount": 34,
+  "files": [
+    {
+      "path": ".env.example",
+      "sha": "d34651e93ba51e1b20e7eae3a3e4ed1e1c8fdc0d",
+      "size": 731,
+      "mode": "100644"
+    },
+    {
+      "path": "COMMERCIALIZATION_BASELINE.md",
+      "sha": "ad2fe98b9ece0343dc89ef7825813cf16344508f",
+      "size": 1624,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "sha": "44b84ef329fe320303b6ab690a68a68d24f7239f",
+      "size": 1150,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/registry-agent/registry.agent.ts",
+      "sha": "4673a2cf87f4e4b074b78d2c1c4087a3a45681fe",
+      "size": 3449,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/runtime/agent-dispatcher.ts",
+      "sha": "e1d06114c8f22ac52f389467d921ec9bebb9f571",
+      "size": 211,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/runtime/agent-registry.ts",
+      "sha": "6235bb0ea17c546379152a27d724674d6c7390d6",
+      "size": 265,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/runtime/init.ts",
+      "sha": "4c0d051300dbcc29e405cc1ac315c7fb5996a379",
+      "size": 353,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/runtime/task-processor.ts",
+      "sha": "496efab5d2a67cee3d8567c57939742b86696048",
+      "size": 249,
+      "mode": "100644"
+    },
+    {
+      "path": "agents/verification-agent/verification.agent.ts",
+      "sha": "d13bd189bb940daab03865f70fd42c509336e03a",
+      "size": 1210,
+      "mode": "100644"
+    },
+    {
+      "path": "api/agent/agent.controller.ts",
+      "sha": "f1df15114999c6f1ecdcf4525e44ad2c2d3a0f7e",
+      "size": 261,
+      "mode": "100644"
+    },
+    {
+      "path": "api/controllers/batch.controller.ts",
+      "sha": "1f85c3540f8650495b1289cd3acbe204a8c80fe3",
+      "size": 1285,
+      "mode": "100644"
+    },
+    {
+      "path": "api/controllers/registry.controller.ts",
+      "sha": "6d9b945b6b535a9b4128a0a6f9b4e03b3d41b731",
+      "size": 1299,
+      "mode": "100644"
+    },
+    {
+      "path": "api/controllers/verification.controller.ts",
+      "sha": "573b12d23c65c86833b1fdb8ea976811a4099e85",
+      "size": 399,
+      "mode": "100644"
+    },
+    {
+      "path": "api/controllers/webhook.controller.ts",
+      "sha": "46e894a5f4bc76e184346a4cd547b2d68706ec59",
+      "size": 1316,
+      "mode": "100644"
+    },
+    {
+      "path": "api/controllers/webhook.delivery.ts",
+      "sha": "74e4a39a621d4e516de8f448e32b06b1add545c0",
+      "size": 928,
+      "mode": "100644"
+    },
+    {
+      "path": "api/routes/batch.routes.ts",
+      "sha": "ff393f20e6832b38e70f433bb11733d46201bf56",
+      "size": 312,
+      "mode": "100644"
+    },
+    {
+      "path": "api/routes/registry.routes.ts",
+      "sha": "d223ce85d438cb0ff1be481fffb993da8f225924",
+      "size": 290,
+      "mode": "100644"
+    },
+    {
+      "path": "api/routes/verification.routes.ts",
+      "sha": "0296c9c454147b568bb7ea0c05c8c6a58ef03417",
+      "size": 203,
+      "mode": "100644"
+    },
+    {
+      "path": "api/routes/webhook.routes.ts",
+      "sha": "e2cc6b27ff34339f428797f90cc485a2b94207ff",
+      "size": 371,
+      "mode": "100644"
+    },
+    {
+      "path": "package.json",
+      "sha": "68c04ff58e2eb1b66c3e9ac2dbc286c9e0bb4ec7",
+      "size": 569,
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/migrate.js",
+      "sha": "49cf52c1b365b9e23a37cf1dc8c19eea11f43d00",
+      "size": 2721,
+      "mode": "100644"
+    },
+    {
+      "path": "sdk/javascript/qrv-sdk.js",
+      "sha": "dc69bf968f77e46ed33ef0e0dcc8a0d901df9fe1",
+      "size": 1040,
+      "mode": "100644"
+    },
+    {
+      "path": "security/webhooks/signature.ts",
+      "sha": "5194f939e1453361aa71bb40fe9eff792f3732d1",
+      "size": 516,
+      "mode": "100644"
+    },
+    {
+      "path": "server.js",
+      "sha": "713ba2ed7a53d63469b0dc73f968fc444c240515",
+      "size": 18386,
+      "mode": "100644"
+    },
+    {
+      "path": "services/redis-queue.service.ts",
+      "sha": "d2035299aefa2684eb4814ac45e92498e4374310",
+      "size": 601,
+      "mode": "100644"
+    },
+    {
+      "path": "services/webhook-queue.service.ts",
+      "sha": "b89e611bb5ed61d18416cd10ef36b703b66e604d",
+      "size": 652,
+      "mode": "100644"
+    },
+    {
+      "path": "src/app.ts",
+      "sha": "4a6adea94ef6ba6c0550d2ccb20296b27e87d86f",
+      "size": 435,
+      "mode": "100644"
+    },
+    {
+      "path": "src/middleware/auth.middleware.ts",
+      "sha": "795d72909269a0c0c88b71afe630746552c43596",
+      "size": 546,
+      "mode": "100644"
+    },
+    {
+      "path": "src/middleware/error.middleware.ts",
+      "sha": "b03a36d041e44facb5544f67e34aa37a7918a71f",
+      "size": 172,
+      "mode": "100644"
+    },
+    {
+      "path": "src/middleware/rateLimit.middleware.ts",
+      "sha": "809bb01a2a6bef5506b0fc5da7ec1569cc0cbe5f",
+      "size": 539,
+      "mode": "100644"
+    },
+    {
+      "path": "src/routes.ts",
+      "sha": "2fe5023bccfce53e8bc53c3841068ffbb0221387",
+      "size": 184,
+      "mode": "100644"
+    },
+    {
+      "path": "src/server.js",
+      "sha": "550db770c75a2f02c09ec484fcac5dc3b99eda90",
+      "size": 7806,
+      "mode": "100644"
+    },
+    {
+      "path": "src/server.ts",
+      "sha": "28a2a6877698af2003701135216f7dbeb8ce5b9e",
+      "size": 313,
+      "mode": "100644"
+    },
+    {
+      "path": "workers/webhook.worker.ts",
+      "sha": "7bc4874e5ddce488d231739f7ed712bac257923f",
+      "size": 1203,
+      "mode": "100644"
+    }
+  ]
+}
