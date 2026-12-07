@@ -123,7 +123,9 @@ app.get(['/admin','/admin/dashboard'],async(_q,res)=>{
     ['Pending onboarding',billing?.pending_onboarding||'Unavailable'],
     ['Locally approved, unexpired entitlements',billing?.locally_approved||'Unavailable'],
     ['Suspended entitlements',billing?.suspended||'Unavailable'],
-    ['MRR and renewal revenue','Not reconciled.'],
+    ['Reconciled renewal invoices',billing&&/^\d{1,15}$/.test(billing.reconciled_renewals||'')?billing.reconciled_renewals:'Unavailable'],
+    ['Recorded renewal gross (USD; not net revenue)',billing&&/^\d{1,15}$/.test(billing.renewal_gross_cents||'')?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(billing.renewal_gross_cents)/100):'Unavailable'],
+    ['MRR','Not reconciled.'],
     ['Security event detail','Not connected. Aggregate audit counts do not establish audit completeness.']
   ],actions:[['Network status','/status'],['Issuer portal','/issuer',true]]}));
 });
@@ -153,7 +155,7 @@ app.get('/issuer/billing',requireIssuer,async(_q,res)=>{
     const {response,payload}=await api('/billing/entitlement',{write:true});
     if(response.status===404)return res.status(200).send(page({eyebrow:'Issuer billing',title:'Onboarding pending',lead:'No approved entitlement is linked to this issuer. Payment alone does not grant issuance access.',actions:[['View commercial offers','/pricing']]}));
     if(!response.ok||payload.ok!==true||typeof payload.eligible!=='boolean'||typeof payload.enforcementEnabled!=='boolean'||!Number.isInteger(payload.recordLimit)||!Number.isInteger(payload.used)||payload.used<0||payload.used>payload.recordLimit)throw new Error('Billing data unavailable');
-    res.send(page({eyebrow:'Issuer billing',title:'Billing and entitlement',lead:payload.eligible?'Approved entitlement with current payment eligibility.':'Issuance entitlement is not currently eligible.',cards:[['Plan',String(payload.plan)],['Entitlement state',String(payload.state)],['Records used',String(payload.used)+' / '+String(payload.recordLimit)],['Approval expires',String(payload.expiresAt)],['Enforcement',payload.enforcementEnabled?'Enabled':'Disabled (pilot mode)']],actions:[['Issuer dashboard','/issuer/dashboard']]}));
+    res.send(page({eyebrow:'Issuer billing',title:'Billing and entitlement',lead:payload.renewalPending===true?'A new paid period is available for reconciliation. Issuance remains subject to the transaction-time entitlement check.':payload.eligible?'Approved entitlement with current payment eligibility.':'Issuance entitlement is not currently eligible.',cards:[['Plan',String(payload.plan)],['Entitlement state',String(payload.state)],['Records used',String(payload.used)+' / '+String(payload.recordLimit)],['Approval expires',String(payload.expiresAt)],['Enforcement',payload.enforcementEnabled?'Enabled':'Disabled (pilot mode)'],['Subscription renewal',payload.renewalEnabled===true?'Enabled':payload.renewalEnabled===false?'Disabled':'Unavailable'],['Provider paid period ends',payload.providerPeriodEnd?String(payload.providerPeriodEnd):'Unavailable']],actions:[['Issuer dashboard','/issuer/dashboard']]}));
   }catch{return res.status(503).send(page({eyebrow:'Issuer billing',title:'Billing unavailable',lead:'Current entitlement could not be verified.'}));}
 });
 for(const[path,d]of Object.entries(pages))app.get(path,(_q,r)=>r.send(page({eyebrow:d[0],title:d[1],lead:d[2]})));
