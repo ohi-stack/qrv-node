@@ -102,6 +102,10 @@ try {
   const adminApi = await assertJson('/api/v1/admin/summary');
   if (adminApi.status !== 404) throw new Error('Private administrative API must not be proxied publicly');
 
+  for(const path of ['/api/v1/billing/operator/summary','/api/v1/billing/entitlement','/api/v1/billing/webhook']){
+    const privateBilling=await assertJson(path);
+    if(privateBilling.status!==404)throw new Error('Private billing API must not be exposed through platform proxy');
+  }
   await assertJson('/healthz');
   await assertJson('/version');
 
