@@ -228,8 +228,8 @@ export function subscribeUserBookmarks(userId, onUpdate, onError) {
       onUpdate(items);
     },
     (error) => {
-      handleFirestoreError(error, OperationType.LIST, path);
       if (onError) onError(error);
+      else console.error('Bookmark subscription failed');
     }
   );
 }

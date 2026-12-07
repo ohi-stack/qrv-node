@@ -56,6 +56,7 @@ const navGroups = [
     items: [
       ['Verify a Record', '/verify'],
       ['Public Registry', '/registry'],
+      ['QR-V Wallet', '/wallet'],
       ['How It Works', '/how-it-works'],
       ['Network Status', '/status']
     ]
@@ -659,7 +660,7 @@ export default function App() {
             <p>Registry-backed verification infrastructure for records that need to be trusted.</p>
             <small>QRVP-1 Protocol · QVS-1.0 Standard</small>
           </div>
-          <div><strong>Platform</strong><a href="/verify">Verify</a><a href="/registry">Registry</a><a href="/issuer">Issuer access</a><a href="/status">Network status</a></div>
+          <div><strong>Platform</strong><a href="/verify">Verify</a><a href="/registry">Registry</a><a href="/wallet">Wallet</a><a href="/issuer">Issuer access</a><a href="/status">Network status</a></div>
           <div><strong>Build</strong><a href="/protocol">Protocol</a><a href="/developers">Developers</a><a href="/docs">Documentation</a><a href="/security">Security</a></div>
           <div><strong>Organization</strong><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/about#contact">Contact</a><a href="/about">Privacy & terms</a></div>
         </div>

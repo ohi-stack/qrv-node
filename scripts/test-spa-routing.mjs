@@ -57,6 +57,8 @@ try {
   await waitForServer();
 
   await assertHtml('/', 'id="root"', 'Verify a QR-V record');
+  const wallet=await assertHtml('/wallet','id="root"');
+  if(wallet.status!==200||wallet.headers.get('cache-control')!=='no-store'||!wallet.headers.get('x-robots-tag')?.includes('noindex'))throw new Error('Wallet route must be private-cache protected');
   await assertHtml('/protocol', 'id="root"');
   await assertHtml('/products/certificate-verification', 'id="root"');
   await assertHtml('/solutions/education', 'id="root"');
