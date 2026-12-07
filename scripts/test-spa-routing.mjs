@@ -59,6 +59,10 @@ try {
   await assertHtml('/', 'id="root"', 'Verify a QR-V record');
   const wallet=await assertHtml('/wallet','id="root"');
   if(wallet.status!==200||wallet.headers.get('cache-control')!=='no-store'||!wallet.headers.get('x-robots-tag')?.includes('noindex'))throw new Error('Wallet route must be private-cache protected');
+  for(const path of ['/pricing','/store','/billing']){
+    const commercial=await assertHtml(path,'Checkout is currently unavailable','id="root"');
+    if(commercial.status!==503||commercial.headers.get('cache-control')!=='no-store')throw new Error('Billing route must fail closed when provider catalog is unavailable');
+  }
   await assertHtml('/protocol', 'id="root"');
   await assertHtml('/products/certificate-verification', 'id="root"');
   await assertHtml('/solutions/education', 'id="root"');

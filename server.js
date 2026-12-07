@@ -14,7 +14,7 @@ const __dirname=path.dirname(fileURLToPath(import.meta.url)),WEB_DIST=path.join(
 const legacyHostRoutes={'verify.qrv.network':'/verify','issuer.qrv.network':'/issuer','registry.qrv.network':'/registry','explorer.qrv.network':'/explorer','docs.qrv.network':'/docs','developers.qrv.network':'/developers','status.qrv.network':'/status','store.qrv.network':'/store','wallet.qrv.network':'/wallet','admin.qrv.network':'/admin'};
 app.use((req,res,next)=>{const host=String(req.hostname||'').toLowerCase();if(host==='www.qrv.network')return res.redirect(308,`${APP_ORIGIN}${req.originalUrl}`);const prefix=legacyHostRoutes[host];if(!prefix)return next();const suffix=req.originalUrl==='/'?'':req.originalUrl;return res.redirect(308,`${APP_ORIGIN}${prefix}${suffix}`);});
 app.use(rateLimit({windowMs:60000,max:240,standardHeaders:true,legacyHeaders:false}));
-const SPA_EXCLUDED_PREFIXES=['/verify','/issuer','/registry','/api','/healthz','/health','/readyz','/version','/metrics','/qr','/robots.txt','/sitemap.xml','/site.webmanifest','/explorer','/status','/admin'];
+const SPA_EXCLUDED_PREFIXES=['/verify','/issuer','/registry','/api','/healthz','/health','/readyz','/version','/metrics','/qr','/robots.txt','/sitemap.xml','/site.webmanifest','/explorer','/status','/admin','/pricing','/store','/billing'];
 const pathMatchesPrefix=(pathname,prefix)=>pathname===prefix||pathname.startsWith(`${prefix}/`);
 function shouldServeSpa(req){if(!['GET','HEAD'].includes(req.method))return false;if(!req.accepts('html'))return false;const pathname=req.path;if(/^\/QRV-[A-Za-z0-9-]+$/.test(pathname))return false;if(SPA_EXCLUDED_PREFIXES.some(prefix=>pathMatchesPrefix(pathname,prefix)))return false;return fs.existsSync(WEB_INDEX);}
 if(NODE_ENV==='production'&&!fs.existsSync(WEB_INDEX))throw new Error('Compiled Sites frontend missing: run npm run build before npm start');
@@ -116,6 +116,27 @@ app.get(['/admin','/admin/dashboard'],async(_q,res)=>{
   ],actions:[['Network status','/status'],['Issuer portal','/issuer',true]]}));
 });
 app.use('/admin',(_q,res)=>res.status(404).send('Administrative route not found'));
+// Pricing is read from the canonical billing API; checkout never activates issuer permissions.
+async function commercialCatalog(_req,res){
+  res.set('Cache-Control','no-store');
+  let cards=[];
+  try{
+    const {response,payload}=await api('/billing/catalog');
+    if(!response.ok||payload.ok!==true||!Array.isArray(payload.offers))throw new Error('Catalog unavailable');
+    cards=payload.offers.map(offer=>{
+      const u=new URL(offer.checkoutUrl);
+      if(u.origin!=='https://buy.stripe.com'||u.username||u.password||u.pathname.startsWith('/test_')||!Array.isArray(offer.charges)||!offer.charges.length)throw new Error('Invalid checkout link');
+      const prices=offer.charges.map(x=>{
+        if(!Number.isSafeInteger(x.amountCents)||x.amountCents<0||!(x.interval===null||(['day','week','month','year'].includes(x.interval)&&Number.isSafeInteger(x.intervalCount)&&x.intervalCount>0)))throw new Error('Invalid price');
+        return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(x.amountCents/100)+(x.interval?' / '+(x.intervalCount===1?'':x.intervalCount+' ')+x.interval+(x.intervalCount===1?'':'s'):' one-time');
+      });
+      return `<article class="card"><h2>${escapeHtml(offer.name)}</h2><p>${escapeHtml(prices.join(' + '))}</p><p>Review final amount, taxes and terms in Stripe Checkout.</p><a class="btn" rel="noopener noreferrer" href="${escapeHtml(u.href)}">Continue to Stripe Checkout</a></article>`;
+    });
+  }catch{cards=[];}
+  res.status(cards.length?200:503).send(shell('QR-V plans and products','Provider-backed commercial offers',`<main class="section"><h1>QR-V Plans &amp; Products</h1><p>Verified certificate implementation and issuer service offers. Payment does not automatically activate issuer access. Onboarding and entitlement approval are separate.</p><section class="grid">${cards.join('')||'<p role="status">Checkout is currently unavailable. No price or payment link is asserted.</p>'}</section><div class="actions"><a class="btn alt" href="/issuer">Issuer access</a></div></main>`));
+}
+app.get(['/pricing','/store','/billing'],commercialCatalog);
+app.get('/issuer/billing',requireIssuer,(_q,res)=>res.send(page({eyebrow:'Issuer billing',title:'Billing and onboarding',lead:'Account-specific billing and entitlements are not yet connected. Do not assume payment grants issuer permissions.',actions:[['View commercial offers','/pricing']]})));
 for(const[path,d]of Object.entries(pages))app.get(path,(_q,r)=>r.send(page({eyebrow:d[0],title:d[1],lead:d[2]})));
 app.get('/issuer/login',(_q,r)=>r.redirect(303,'/issuer'));
 app.get('/verify',(_q,r)=>r.send(shell('Verify','Public verification',`<main class="section"><h1>Verify a QR-V record</h1><form class="stack" onsubmit="event.preventDefault();const v=document.getElementById('v').value.trim();if(v)location.href='/verify/'+encodeURIComponent(v)"><input id="v" required placeholder="QRV-CERT-..."><button>Verify</button></form></main>`)));
