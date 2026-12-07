@@ -19,6 +19,7 @@ const pathMatchesPrefix=(pathname,prefix)=>pathname===prefix||pathname.startsWit
 function shouldServeSpa(req){if(!['GET','HEAD'].includes(req.method))return false;if(!req.accepts('html'))return false;const pathname=req.path;if(/^\/QRV-[A-Za-z0-9-]+$/.test(pathname))return false;if(SPA_EXCLUDED_PREFIXES.some(prefix=>pathMatchesPrefix(pathname,prefix)))return false;return fs.existsSync(WEB_INDEX);}
 if(NODE_ENV==='production'&&!fs.existsSync(WEB_INDEX))throw new Error('Compiled Sites frontend missing: run npm run build before npm start');
 app.use(express.static(WEB_DIST,{index:false,fallthrough:true,maxAge:NODE_ENV==='production'?'1h':0,setHeaders(res,filePath){if(filePath.includes(`${path.sep}assets${path.sep}`))res.setHeader('Cache-Control','public, max-age=31536000, immutable');}}));
+app.use((req,res,next)=>{if(/^\/wallet\/?$/.test(req.path))res.set('Cache-Control','no-store').set('X-Robots-Tag','noindex, nofollow');next();});
 app.use((req,res,next)=>shouldServeSpa(req)?res.sendFile(WEB_INDEX):next());
 const escapeHtml=(v='')=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
 function parseCookies(req){const c={};for(const p of String(req.headers.cookie||'').split(';')){const[k,...r]=p.trim().split('=');if(k){try{c[k]=decodeURIComponent(r.join('='));}catch{return {};}}}return c;}
@@ -66,7 +67,7 @@ const pages={
 '/docs/api-reference':['Docs','API Reference','Canonical API base: https://api.qrv.network/api/v1.'],
 '/network':['Network','QR-V Global Verification Network','One public platform node and one trusted API/data node form the canonical production network.'],
 '/billing':['Billing','Billing & Entitlements','Commercial entitlement enforcement belongs behind the trusted backend. Payment-provider secrets are never exposed here.'],
-'/wallet':['Wallet','QR-V Wallet','Reserved platform module for user-held verification references and credentials. No financial custody is implied.'],
+'/wallet':['Wallet','QR-V Wallet','The wallet requires the compiled web application. No financial custody is implied.'],
 '/admin':['Administration','QR-V Administration','Private operational administration is being consolidated under the platform while privileged operations remain API-authorized.']};
 const homePage=()=>page({eyebrow:'QR-V™ Global Verification Network',title:'Verify records before relying on them.',lead:'Registry-backed verification infrastructure with one public platform and one trusted API/data boundary.',actions:[['Verify a Record','/verify'],['Become an Issuer','/issuer',true]],cards:[['Verified Certificates','Issue credentials with public verification.','/certificate-verification'],['Issuer Portal','Create and manage QR-V records.','/issuer'],['Developer API','Integrate verification into external systems.','/developers']]});
 app.get('/',(_q,r)=>fs.existsSync(WEB_INDEX)?r.sendFile(WEB_INDEX):r.send(homePage()));
