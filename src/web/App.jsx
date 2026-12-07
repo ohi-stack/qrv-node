@@ -598,9 +598,8 @@ export default function App() {
               <a className="text-link" href="/pricing">View full pricing <ArrowRight size={16} /></a>
             </div>
             <div className="pricing-grid">
-              <article><span>Pilot</span><strong>$0 <small>/ limited</small></strong><p>Validate your first workflow with a controlled issuer pilot.</p></article>
-              <article className="selected"><span className="selected-label">Starter plan</span><span>Starter</span><strong>$49 <small>/ month</small></strong><p>Issuer Portal access for up to 1,000 managed records.</p></article>
-              <article><span>Professional</span><strong>$299 <small>/ month</small></strong><p>Team controls, API access, and up to 25,000 records.</p></article>
+              <article><span>Verified Certificate Pilot</span><p>Implementation and issuer onboarding. Review available offers and current checkout terms.</p><a href="/pricing">View offers</a></article>
+              <article><span>Issuer services</span><p>Plans and recurring charges are published from the configured billing catalog.</p><a href="/store">Open store</a></article>
             </div>
           </div>
         </section>
