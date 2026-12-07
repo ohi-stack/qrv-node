@@ -60,6 +60,15 @@ try {
   await assertHtml('/registry', 'Public Registry Lookup', 'id="root"');
   await assertHtml('/issuer', 'QR-V Issuer Portal', 'id="root"');
 
+  for (const path of ['/admin', '/admin/dashboard']) {
+    const admin = await assertHtml(path, 'Administration unavailable', 'id="root"');
+    if (admin.status !== 503 || admin.headers.get('cache-control') !== 'no-store') {
+      throw new Error(path + ' must fail closed without caching');
+    }
+  }
+  const readiness = await assertJson('/readyz');
+  if (readiness.status !== 503) throw new Error('Unavailable upstream must not be ready');
+
   await assertJson('/healthz');
   await assertJson('/version');
 
