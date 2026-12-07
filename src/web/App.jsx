@@ -441,7 +441,7 @@ export default function App() {
             <div className="hero-copy reveal">
               <p className="eyebrow cyan">GLOBAL VERIFICATION NETWORK</p>
               <h1>Turn every<br />scan into proof.</h1>
-              <p className="hero-lead">Registry-backed verification for certificates, credentials, documents, products, and digital records.</p>
+              <p className="hero-lead">Registry-backed verification for certificates, credentials, documents, products, and digital records. A verification layer for QR-based systems, not just a QR generator.</p>
               <div className="hero-actions">
                 <a className="button primary" href="/verify">Verify a Record</a>
                 <a className="button secondary" href="/issuer">Become an Issuer</a>
@@ -482,7 +482,7 @@ export default function App() {
           <div className="page-shell">
             <div className="section-heading">
               <p className="eyebrow">What QR-V solves</p>
-              <h2>A QR code can point anywhere. QR-V establishes what is true.</h2>
+              <h2>A QR code can point anywhere. QR-V checks the record behind it.</h2>
               <p>Each scan resolves to a canonical registry entry, validates the issuer, and checks the record’s current status and integrity.</p>
             </div>
             <div className="comparison-grid">
@@ -503,7 +503,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section checks-section">
+        <section className="section checks-section" id="how">
           <div className="page-shell">
             <div className="section-heading">
               <p className="eyebrow">How verification works</p>
@@ -522,7 +522,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section verify-section grid-surface">
+        <section className="section verify-section grid-surface" id="demo">
           <div className="page-shell verify-layout">
             <div>
               <p className="eyebrow cyan">Live public verification</p>
@@ -540,7 +540,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section products-section">
+        <section className="section products-section" id="use-cases">
           <div className="page-shell">
             <div className="section-heading">
               <p className="eyebrow">Initial product layer</p>
@@ -590,7 +590,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section pricing-section">
+        <section className="section pricing-section" id="pricing">
           <div className="page-shell">
             <div className="section-heading horizontal-heading">
               <div><p className="eyebrow">Start issuing</p><h2>Plans built for pilots, teams, and institutions.</h2></div>
@@ -598,13 +598,13 @@ export default function App() {
             </div>
             <div className="pricing-grid">
               <article><span>Pilot</span><strong>$0 <small>/ limited</small></strong><p>Validate your first workflow with a controlled issuer pilot.</p></article>
-              <article className="selected"><span className="selected-label">Most selected</span><span>Starter</span><strong>$49 <small>/ month</small></strong><p>Issuer Portal access for up to 1,000 managed records.</p></article>
+              <article className="selected"><span className="selected-label">Starter plan</span><span>Starter</span><strong>$49 <small>/ month</small></strong><p>Issuer Portal access for up to 1,000 managed records.</p></article>
               <article><span>Professional</span><strong>$299 <small>/ month</small></strong><p>Team controls, API access, and up to 25,000 records.</p></article>
             </div>
           </div>
         </section>
 
-        <section className="section developer-section grid-surface">
+        <section className="section developer-section grid-surface" id="developers">
           <div className="page-shell developer-layout">
             <div>
               <p className="eyebrow cyan">Developer access</p>
@@ -640,7 +640,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section final-section">
+        <section className="section final-section" id="contact">
           <div className="page-shell final-card">
             <p className="eyebrow cyan">A better trust layer</p>
             <h2>Turn your next certificate into a verifiable record.</h2>
