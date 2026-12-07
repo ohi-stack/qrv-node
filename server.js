@@ -59,7 +59,37 @@ const pages={
 '/admin':['Administration','QR-V Administration','Private operational administration is being consolidated under the platform while privileged operations remain API-authorized.']};
 const homePage=()=>page({eyebrow:'QR-V™ Global Verification Network',title:'Verify records before relying on them.',lead:'Registry-backed verification infrastructure with one public platform and one trusted API/data boundary.',actions:[['Verify a Record','/verify'],['Become an Issuer','/issuer',true]],cards:[['Verified Certificates','Issue credentials with public verification.','/certificate-verification'],['Issuer Portal','Create and manage QR-V records.','/issuer'],['Developer API','Integrate verification into external systems.','/developers']]});
 app.get('/',(_q,r)=>fs.existsSync(WEB_INDEX)?r.sendFile(WEB_INDEX):r.send(homePage()));
-app.use('/admin',(_q,r)=>r.set('Cache-Control','no-store').set('X-Robots-Tag','noindex, nofollow').status(503).send(page({eyebrow:'Administration',title:'Administration unavailable',lead:'Administrative access remains disabled until authenticated operator authorization and API integration are implemented.'}))); 
+// Read-only operator console. Explicit opt-in; deploy behind an MFA-enforcing access gateway.
+const ADMIN_ENABLED=process.env.QRV_ADMIN_READONLY_ENABLED==='true';
+const ADMIN_USER=process.env.QRV_ADMIN_USERNAME||'';
+const ADMIN_SECRET=process.env.QRV_ADMIN_PASSWORD||'';
+app.use('/admin',(req,res,next)=>{
+  res.set('Cache-Control','no-store').set('X-Robots-Tag','noindex, nofollow');
+  if(!ADMIN_ENABLED||!ADMIN_USER||ADMIN_SECRET.length<32||!req.secure)return res.status(503).send(page({eyebrow:'Administration',title:'Administration unavailable',lead:'Read-only operator access is not configured or secure transport is unavailable.'}));
+  const authorization=String(req.headers.authorization||'');
+  let credentials='';
+  if(authorization.startsWith('Basic '))credentials=Buffer.from(authorization.slice(6),'base64').toString('utf8');
+  const separator=credentials.indexOf(':');
+  const userOk=safeEqual(credentials.slice(0,Math.max(0,separator)),ADMIN_USER);
+  const secretOk=safeEqual(separator<0?'':credentials.slice(separator+1),ADMIN_SECRET);
+  if(!userOk||!secretOk)return res.set('WWW-Authenticate','Basic realm="QR-V Operator", charset="UTF-8"').status(401).send('Operator authentication required');
+  if(!['GET','HEAD'].includes(req.method))return res.set('Allow','GET, HEAD').status(405).send('Read-only operator console');
+  next();
+});
+app.get(['/admin','/admin/dashboard'],async(_q,res)=>{
+  const results=await Promise.allSettled([apiRoot('/healthz'),apiRoot('/readyz')]);
+  const healthy=results[0].status==='fulfilled'&&results[0].value.response.ok&&results[0].value.payload.ok===true;
+  const ready=results[1].status==='fulfilled'&&results[1].value.response.ok&&results[1].value.payload.ready===true;
+  res.send(page({eyebrow:'Private operator console',title:'QR-V Administration',lead:'Read-only operational status. No issuer or registry mutation is available here.',cards:[
+    ['Platform','Running version '+VERSION],
+    ['Canonical API',healthy?'Operational':'Unavailable or unconfirmed'],
+    ['Registry readiness',ready?'Ready':'Not ready or unconfirmed'],
+    ['Issuer and certificate totals','Unavailable until authorized administrative API integration is implemented.'],
+    ['Revenue and subscriptions','Not connected.'],
+    ['Audit and security events','Not connected.']
+  ],actions:[['Network status','/status'],['Issuer portal','/issuer',true]]}));
+});
+app.use('/admin',(_q,res)=>res.status(404).send('Administrative route not found'));
 for(const[path,d]of Object.entries(pages))app.get(path,(_q,r)=>r.send(page({eyebrow:d[0],title:d[1],lead:d[2]})));
 app.get('/issuer/login',(_q,r)=>r.redirect(303,'/issuer'));
 app.get('/verify',(_q,r)=>r.send(shell('Verify','Public verification',`<main class="section"><h1>Verify a QR-V record</h1><form class="stack" onsubmit="event.preventDefault();const v=document.getElementById('v').value.trim();if(v)location.href='/verify/'+encodeURIComponent(v)"><input id="v" required placeholder="QRV-CERT-..."><button>Verify</button></form></main>`)));
