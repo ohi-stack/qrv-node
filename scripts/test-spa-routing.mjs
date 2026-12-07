@@ -8,6 +8,11 @@ const child = spawn(process.execPath, ['server.js'], {
     ...process.env,
     NODE_ENV: 'production',
     QRV_ADMIN_READONLY_ENABLED: 'false',
+    SESSION_SECRET: 'local-regression-test-secret-not-for-production',
+    ISSUER_ACCESS_CODE: 'local-regression-test-code',
+    QRV_PLATFORM_API_KEY: 'local-regression-test-api-key',
+    QRV_PLATFORM_ISSUER_ID: 'test-issuer',
+    QRV_PLATFORM_ISSUER_NAME: 'Test Issuer',
     PORT: String(port),
     QRV_PLATFORM_ORIGIN: base,
     QRV_API_BASE_URL: 'http://127.0.0.1:9/api/v1'
@@ -60,6 +65,24 @@ try {
   await assertHtml('/verify', 'Verify a QR-V record', 'id="root"');
   await assertHtml('/registry', 'Public Registry Lookup', 'id="root"');
   await assertHtml('/issuer', 'QR-V Issuer Portal', 'id="root"');
+
+  const deniedLogin = await fetch(base+'/issuer/login',{method:'POST',headers:{origin:'https://untrusted.example'},body:new URLSearchParams({accessCode:'local-regression-test-code'}),redirect:'manual'});
+  if(deniedLogin.status!==403)throw new Error('Cross-origin issuer login must be denied');
+  const login = await fetch(base+'/issuer/login',{method:'POST',headers:{origin:base},body:new URLSearchParams({accessCode:'local-regression-test-code'}),redirect:'manual'});
+  if(login.status!==303)throw new Error('Configured issuer login failed');
+  const cookie=login.headers.get('set-cookie')?.split(';')[0];
+  if(!cookie)throw new Error('Issuer session cookie missing');
+  const form=await fetch(base+'/issuer/records/new',{headers:{cookie},redirect:'manual'});
+  const html=await form.text();
+  const token=html.match(/name="_csrf" value="([^"]+)"/)?.[1];
+  if(form.status!==200||!token||form.headers.get('cache-control')!=='no-store')throw new Error('Protected issuer form unavailable');
+  const post=async(body,origin=base)=>fetch(base+'/issuer/records',{method:'POST',headers:{cookie,origin},body:new URLSearchParams(body),redirect:'manual'});
+  if((await post({recordType:'certificate'})).status!==403)throw new Error('Missing issuer CSRF token accepted');
+  if((await post({_csrf:token,recordType:'certificate'},'https://untrusted.example')).status!==403)throw new Error('Cross-origin issuer mutation accepted');
+  if((await post({_csrf:token,recordType:'certificate'})).status!==422)throw new Error('Incomplete certificate accepted');
+  if((await post({_csrf:token,recordType:'certificate',owner:'Test',title:'Test',expirationDate:'2026-02-30'})).status!==422)throw new Error('Invalid calendar date accepted');
+  const records=await fetch(base+'/issuer/records',{headers:{cookie},redirect:'manual'});
+  if(records.status!==503)throw new Error('Unavailable issuer records must fail visibly');
 
   for (const path of ['/admin', '/admin/dashboard']) {
     const admin = await assertHtml(path, 'Administration unavailable', 'id="root"');
