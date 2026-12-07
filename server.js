@@ -63,6 +63,7 @@ app.get('/',(_q,r)=>fs.existsSync(WEB_INDEX)?r.sendFile(WEB_INDEX):r.send(homePa
 const ADMIN_ENABLED=process.env.QRV_ADMIN_READONLY_ENABLED==='true';
 const ADMIN_USER=process.env.QRV_ADMIN_USERNAME||'';
 const ADMIN_SECRET=process.env.QRV_ADMIN_PASSWORD||'';
+const ADMIN_READ_KEY=process.env.QRV_ADMIN_READ_KEY||'';
 app.use('/admin',(req,res,next)=>{
   res.set('Cache-Control','no-store').set('X-Robots-Tag','noindex, nofollow');
   if(!ADMIN_ENABLED||!ADMIN_USER||ADMIN_SECRET.length<32||!req.secure)return res.status(503).send(page({eyebrow:'Administration',title:'Administration unavailable',lead:'Read-only operator access is not configured or secure transport is unavailable.'}));
@@ -77,16 +78,29 @@ app.use('/admin',(req,res,next)=>{
   next();
 });
 app.get(['/admin','/admin/dashboard'],async(_q,res)=>{
-  const results=await Promise.allSettled([apiRoot('/healthz'),apiRoot('/readyz')]);
+  const results=await Promise.allSettled([apiRoot('/healthz'),apiRoot('/readyz'),(async()=>{
+    if(ADMIN_READ_KEY.length<32||ADMIN_READ_KEY===API_WRITE_KEY)throw new Error('Administrative API credential unavailable');
+    const {response,payload}=await api('/admin/summary',{headers:{authorization:'Bearer '+ADMIN_READ_KEY}});
+    const keys=['records','certificates','registered_issuers','revoked_records','verify_events_24h','audit_events_24h'];
+    if(!response.ok||payload.ok!==true||!keys.every(k=>Number.isSafeInteger(payload.metrics?.[k])&&payload.metrics[k]>=0))throw new Error('Invalid administrative summary');
+    return payload.metrics;
+  })()]);
+  const metrics=results[2].status==='fulfilled'?results[2].value:null;
+  const count=key=>metrics?String(metrics[key]):'Unavailable';
   const healthy=results[0].status==='fulfilled'&&results[0].value.response.ok&&results[0].value.payload.ok===true;
   const ready=results[1].status==='fulfilled'&&results[1].value.response.ok&&results[1].value.payload.ready===true;
   res.send(page({eyebrow:'Private operator console',title:'QR-V Administration',lead:'Read-only operational status. No issuer or registry mutation is available here.',cards:[
     ['Platform','Running version '+VERSION],
     ['Canonical API',healthy?'Operational':'Unavailable or unconfirmed'],
     ['Registry readiness',ready?'Ready':'Not ready or unconfirmed'],
-    ['Issuer and certificate totals','Unavailable until authorized administrative API integration is implemented.'],
+    ['Registry records',count('records')],
+    ['Certificates',count('certificates')],
+    ['Registered issuers',count('registered_issuers')],
+    ['Revoked records',count('revoked_records')],
+    ['Recorded verification events (24h)',count('verify_events_24h')],
+    ['Recorded audit events (24h)',count('audit_events_24h')],
     ['Revenue and subscriptions','Not connected.'],
-    ['Audit and security events','Not connected.']
+    ['Security event detail','Not connected. Aggregate audit counts do not establish audit completeness.']
   ],actions:[['Network status','/status'],['Issuer portal','/issuer',true]]}));
 });
 app.use('/admin',(_q,res)=>res.status(404).send('Administrative route not found'));
@@ -113,6 +127,7 @@ app.get('/qr/:qrvid.svg',async(req,res)=>{const q=String(req.params.qrvid||'').t
 app.get(['/metrics','/api/v1/metrics/activity'],async(_q,r)=>{try{const activity=await qrvApiService.getVerificationActivity();r.json({ok:true,service:SERVICE,activity,timestamp:new Date().toISOString()});}catch(e){r.status(500).json({ok:false,error:e.message});}});
 
 // Backward-compatible public API gateway. Backend logic still executes only on api.qrv.network.
+app.use('/api/v1/admin',(_q,res)=>res.set('Cache-Control','no-store').status(404).json({ok:false,error:{code:'NOT_FOUND',message:'API route not found'}}));
 app.all('/api/v1/*',async(req,res)=>{const target=`${API_ORIGIN}${req.originalUrl}`;try{const headers={accept:req.headers.accept||'application/json','content-type':req.headers['content-type']||'application/json','x-request-id':String(req.headers['x-request-id']||crypto.randomUUID())};const method=req.method.toUpperCase();const options={method,headers,redirect:'manual',signal:AbortSignal.timeout(10000)};if(!['GET','HEAD'].includes(method)&&req.body&&Object.keys(req.body).length)options.body=JSON.stringify(req.body);const upstream=await fetch(target,options);if(!String(upstream.headers.get('content-type')||'').includes('json'))return res.status(503).json({ok:false,state:'UNAVAILABLE',error:{code:'API_ROUTE_UNAVAILABLE',message:'Canonical API did not respond with JSON'}});const body=await upstream.arrayBuffer();res.status(upstream.status);const ct=upstream.headers.get('content-type');if(ct)res.setHeader('content-type',ct);res.setHeader('cache-control',upstream.headers.get('cache-control')||'no-store');return res.send(Buffer.from(body));}catch{return res.status(503).json({ok:false,state:'UNAVAILABLE',error:{code:'API_UNAVAILABLE',message:'Canonical API unavailable'},timestamp:new Date().toISOString()});}});
 app.get('/healthz',(_q,r)=>r.json({ok:true,status:'ok',service:SERVICE,version:VERSION,architecture:'two-node-consolidated',frontend:fs.existsSync(WEB_INDEX)?'sites-react':'ssr-fallback',timestamp:new Date().toISOString()}));app.get('/health',(_q,r)=>r.json({ok:true,status:'ok',service:SERVICE,version:VERSION,timestamp:new Date().toISOString()}));app.get('/readyz',async(_q,r)=>{try{const{response,payload}=await apiRoot('/readyz');const ready=response.ok&&payload.ready===true;r.status(ready?200:503).json({ok:ready,ready,service:SERVICE});}catch(e){r.status(503).json({ok:false,ready:false,service:SERVICE,error:'Canonical API unavailable'});}});app.get('/version',(_q,r)=>r.json({ok:true,service:SERVICE,version:VERSION,startedAt:STARTED_AT,platform:APP_ORIGIN,api:API_BASE_URL,frontend:fs.existsSync(WEB_INDEX)?'sites-react':'ssr-fallback'}));
 app.get('/site.webmanifest',(_q,r)=>{const manifest=path.join(WEB_DIST,'site.webmanifest');if(fs.existsSync(manifest))return r.type('application/manifest+json').sendFile(manifest);return r.type('application/manifest+json').send({name:'QR-V Global Verification Network',short_name:'QR-V',start_url:'/',display:'standalone',background_color:'#071126',theme_color:'#071126',icons:[]});});
