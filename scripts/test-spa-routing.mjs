@@ -70,6 +70,9 @@ try {
   const readiness = await assertJson('/readyz');
   if (readiness.status !== 503) throw new Error('Unavailable upstream must not be ready');
 
+  const adminApi = await assertJson('/api/v1/admin/summary');
+  if (adminApi.status !== 404) throw new Error('Private administrative API must not be proxied publicly');
+
   await assertJson('/healthz');
   await assertJson('/version');
 
