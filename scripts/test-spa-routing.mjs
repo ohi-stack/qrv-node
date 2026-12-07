@@ -7,6 +7,7 @@ const child = spawn(process.execPath, ['server.js'], {
   env: {
     ...process.env,
     NODE_ENV: 'production',
+    QRV_ADMIN_READONLY_ENABLED: 'false',
     PORT: String(port),
     QRV_PLATFORM_ORIGIN: base,
     QRV_API_BASE_URL: 'http://127.0.0.1:9/api/v1'
