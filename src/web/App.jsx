@@ -121,7 +121,7 @@ function Header() {
         <DesktopNav />
         <div className="header-actions">
           <a className="header-link" href="/verify">Verify</a>
-          <a className="header-issuer" href="/issuer">Become an Issuer</a>
+          <a className="header-issuer" href="/issuer/onboarding">Become an Issuer</a>
           {user ? (
             <button
               type="button"
@@ -278,7 +278,7 @@ function Header() {
           ))}
           <div className="mobile-menu-actions">
             <a className="button primary" href="/verify">Verify a Record</a>
-            <a className="button secondary" href="/issuer">Become an Issuer</a>
+            <a className="button secondary" href="/issuer/onboarding">Become an Issuer</a>
           </div>
         </div>
       </div>
@@ -396,7 +396,7 @@ export default function App() {
               <p className="hero-lead">Registry-backed verification for certificates, credentials, documents, products, and digital records. A verification layer for QR-based systems, not just a QR generator.</p>
               <div className="hero-actions">
                 <a className="button primary" href="/verify">Verify a Record</a>
-                <a className="button secondary" href="/issuer">Become an Issuer</a>
+                <a className="button secondary" href="/issuer/onboarding">Become an Issuer</a>
               </div>
               <div className="launch-line" aria-label="Public launch standards">
                 <span className="launch-status"><span className="pulse-dot" />PUBLIC LAUNCH</span>
@@ -596,7 +596,7 @@ export default function App() {
             <p className="eyebrow cyan">A better trust layer</p>
             <h2>Turn your next certificate into a verifiable record.</h2>
             <div className="hero-actions center">
-              <a className="button primary" href="/issuer">Become an Issuer</a>
+              <a className="button primary" href="/issuer/onboarding">Become an Issuer</a>
               <a className="button secondary" href="/verify">Verify a Record</a>
             </div>
           </div>
