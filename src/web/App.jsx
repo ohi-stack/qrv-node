@@ -51,61 +51,12 @@ function QRMark() {
 }
 
 const navGroups = [
-  {
-    label: 'Platform',
-    items: [
-      ['Verify a Record', '/verify'],
-      ['Public Registry', '/registry'],
-      ['QR-V Wallet', '/wallet'],
-      ['How It Works', '/how-it-works'],
-      ['Network Status', '/status']
-    ]
-  },
-  {
-    label: 'Issuers',
-    items: [
-      ['Issuer Portal', '/issuer'],
-      ['Plans & Pricing', '/pricing'],
-      ['Verification Products', '/certificate-verification'],
-      ['Request Issuer Access', '/issuer']
-    ]
-  },
-  {
-    label: 'Solutions',
-    items: [
-      ['Certificates & Credentials', '/certificate-verification'],
-      ['Membership & Identity', '/use-cases'],
-      ['Documents & Records', '/use-cases'],
-      ['Products, Property & Assets', '/use-cases']
-    ]
-  },
-  {
-    label: 'Developers',
-    items: [
-      ['Developer Portal', '/developers'],
-      ['Documentation', '/docs'],
-      ['API Architecture', '/api-reference'],
-      ['Security Model', '/security']
-    ]
-  },
-  {
-    label: 'Standards',
-    items: [
-      ['QRVP-1 Protocol', '/protocol'],
-      ['QVS-1.0 Standard', '/standards'],
-      ['Trust & Security', '/security'],
-      ['Network Architecture', '/network']
-    ]
-  },
-  {
-    label: 'Company',
-    items: [
-      ['About QR-V', '/about'],
-      ['Contact', '/about#contact'],
-      ['Pricing', '/pricing'],
-      ['Terms & Privacy', '/about']
-    ]
-  }
+  { label: 'Products', items: [['All products','/products'],['Certificates','/products/certificate-verification'],['Documents','/products/document-verification'],['Membership','/products/membership-verification'],['QR-V Wallet','/wallet']] },
+  { label: 'Solutions', items: [['All solutions','/solutions'],['Education','/solutions/education'],['Business','/solutions/business'],['Property','/solutions/property'],['Agents','/solutions/agents']] },
+  { label: 'Developers', items: [['Developer portal','/developers'],['API reference','/api-reference'],['Agent interoperability','/solutions/agents'],['Security','/security']] },
+  { label: 'Documentation', items: [['Documentation','/docs'],['What is QR-V?','/docs/overview/what-is-qr-v'],['QRVP-1','/protocol'],['Verification states','/verify/verification-states'],['QVS-1.0','/standards']] },
+  { label: 'Pricing', items: [['Plans and pricing','/pricing'],['Store','/store'],['Issuer login','/issuer/login'],['Get started','/issuer/onboarding']] },
+  { label: 'About', items: [['About QR-V','/about'],['Public registry','/registry'],['Network status','/status'],['Support','/support'],['Legal information','/legal']] }
 ];
 
 const trustChecks = [
@@ -661,7 +612,7 @@ export default function App() {
           </div>
           <div><strong>Platform</strong><a href="/verify">Verify</a><a href="/registry">Registry</a><a href="/wallet">Wallet</a><a href="/issuer">Issuer access</a><a href="/status">Network status</a></div>
           <div><strong>Build</strong><a href="/protocol">Protocol</a><a href="/developers">Developers</a><a href="/docs">Documentation</a><a href="/security">Security</a></div>
-          <div><strong>Organization</strong><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/about#contact">Contact</a><a href="/about">Privacy & terms</a></div>
+          <div><strong>Organization</strong><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/support">Contact</a><a href="/legal">Legal information</a></div>
         </div>
         <div className="page-shell footer-bottom">© 2026 ONEGODIAN, LLC. All rights reserved. Founded and originated by Gregory L. Jones, also known as One Gregory Onegodian™.</div>
       </footer>
