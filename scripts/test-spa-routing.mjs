@@ -162,6 +162,16 @@ try {
     throw new Error('issuer.qrv.network must redirect before SPA fallback.');
   }
 
+  // One successful login has already consumed one of ten attempts.
+  for(let attempt=0;attempt<10;attempt++){
+    const denied=await fetch(base+'/issuer/login',{method:'POST',headers:{origin:base},body:new URLSearchParams({accessCode:'incorrect'}),redirect:'manual'});
+    if(denied.status!==(attempt===9?429:401))throw new Error('Issuer login quota not enforced');
+  }
+  // One same-origin, CSRF-valid disabled-portal attempt has already been counted.
+  for(let attempt=0;attempt<5;attempt++){
+    const denied=await portalPost({_csrf:token});
+    if(denied.status!==(attempt===4?429:503))throw new Error('Billing portal quota not enforced');
+  }
   console.log('QR-V Sites runtime convergence routing contract passed.');
 } finally {
   child.kill('SIGTERM');
