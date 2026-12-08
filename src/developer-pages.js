@@ -28,12 +28,10 @@ const js=[
 "  } catch { return unavailable; }",
 "}"].join('\n');
 const ts=[
-"import { verifyRecord } from './verify.mjs';",
 "type State = 'VERIFIED' | 'REVOKED' | 'EXPIRED' | 'NOT_FOUND' | 'UNAVAILABLE';",
 "type Result = { state: State; qrvid: string };",
-"const result: Result = await verifyRecord('QRV-REPLACE-WITH-REAL-ID');",
-"// Registry status alone is not authorization.",
-"console.log(result.state);"].join('\n');
+js.replace('verifyRecord(qrvid, request = fetch)', 'verifyRecord(qrvid: string, request: typeof fetch = fetch): Promise<Result>').replace("const unavailable = { state: 'UNAVAILABLE', qrvid };","const unavailable: Result = { state: 'UNAVAILABLE', qrvid };").replace("return { state: data.state, qrvid };","return { state: data.state as State, qrvid };")
+].join('\n');
 add('/developers','Developer center','Integrate registry-backed verification using the canonical API. All privileged actions remain server-side.',[['Quickstart','Start with a read-only verification request.',quick],['Authentication','Understand the operator credential boundary.',auth],['API reference','Inspect the source-aligned machine-readable contract.','/api-reference'],['Examples','JavaScript, TypeScript, Node.js and REST.','/developers/examples'],['Agent integration','Fail-closed decisions and scoped execution.','/developers/agents'],['Errors and limits','Handle errors and retry policy.',errors]]);
 add(quick,'Developer quickstart','Use a real consented or synthetic staging QRVID; the placeholder below is not a verified record.',[['1. Check readiness','GET https://api.qrv.network/readyz must return ready:true before service-dependent workflows.'],['2. Verify','Send the request below; inspect JSON, HTTP status and matching QRVID.'],['3. Decide','Use the lifecycle response and your own authorization policy; never equate a QR scan with proof.','/developers/verification']],rest,'REST / curl');
 add('/developers/get-started','Get started','Begin with the read-only quickstart and a consented test record.',[['Quickstart','Run a verification request.',quick],['Operator onboarding','Request approval; no self-service key issuance.','/issuer/onboarding']]);
@@ -49,7 +47,7 @@ add('/developers/security','Integration security','Use HTTPS, server-only creden
 add('/developers/webhooks','Webhook availability','External developer webhook subscriptions are not implemented. Stripe webhook ingestion is private and does not establish an external event subscription API.',[['Alternative','Use bounded, rate-aware public verification requests.',verify]]);
 add('/developers/sdks','Integration examples (not published SDKs)','Copy these examples into your own integration. No official npm package or SDK release is asserted.',[['JavaScript','Read-only verification helper.','/developers/sdks/javascript'],['TypeScript','Typed integration example.','/developers/sdks/typescript'],['Node.js','Server-side fetch.','/developers/sdks/node'],['REST','HTTP example.','/developers/sdks/rest']]);
 add('/developers/sdks/javascript','JavaScript verification example','Use a runtime supporting fetch and AbortSignal.timeout. Direct browser calls require an approved CORS origin; use your trusted server otherwise.',states,js,'JavaScript');
-add('/developers/sdks/typescript','TypeScript verification example','Save the JavaScript helper as verify.mjs first. This example is a typed usage snippet, not a published TypeScript SDK.',[['Helper','Copy the complete JavaScript helper.','/developers/sdks/javascript']],ts,'TypeScript');
+add('/developers/sdks/typescript','TypeScript verification example','This standalone typed helper uses the standard Fetch API. It is an example, not a published TypeScript SDK.',[['Helper','Compare the JavaScript implementation.','/developers/sdks/javascript']],ts,'TypeScript');
 add('/developers/sdks/node','Node.js verification example','Node.js 20+ includes fetch. Save this helper as verify.mjs; import it in your application and call verifyRecord with a real QRVID.',states,js,'Node.js');
 add('/developers/sdks/rest','REST verification example','Run a read-only request, then inspect status and body using the verification contract.',states,rest,'curl');
 add('/developers/examples','Integration examples','Read-only verification is the recommended starting point. Mutations are operator-only.',[['Verification','Runnable read-only helper.',verify],['Issue','Operator request body.','/developers/issuance'],['Revoke','Operator request body.','/developers/revocation'],['SDK examples','Language examples, not packaged SDKs.','/developers/sdks']]);
