@@ -7,6 +7,7 @@ const child = spawn(process.execPath, ['server.js'], {
   env: {
     ...process.env,
     NODE_ENV: 'production',
+    QRV_TRUSTED_PROXY_CIDRS: '127.0.0.1',
     QRV_ADMIN_READONLY_ENABLED: 'false',
     QRV_CUSTOMER_PORTAL_ENABLED: 'false',
     SESSION_SECRET: 'local-regression-test-secret-not-for-production',
