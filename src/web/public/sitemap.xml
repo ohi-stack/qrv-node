@@ -2,21 +2,60 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://qrv.network/</loc></url>
   <url><loc>https://qrv.network/about</loc></url>
-  <url><loc>https://qrv.network/verify</loc></url>
-  <url><loc>https://qrv.network/registry</loc></url>
-  <url><loc>https://qrv.network/issuer</loc></url>
-  <url><loc>https://qrv.network/products</loc></url>
-  <url><loc>https://qrv.network/solutions</loc></url>
+  <url><loc>https://qrv.network/api-reference</loc></url>
+  <url><loc>https://qrv.network/certificate-verification</loc></url>
   <url><loc>https://qrv.network/developers</loc></url>
   <url><loc>https://qrv.network/docs</loc></url>
-  <url><loc>https://qrv.network/protocol</loc></url>
-  <url><loc>https://qrv.network/security</loc></url>
+  <url><loc>https://qrv.network/docs/api-reference</loc></url>
+  <url><loc>https://qrv.network/docs/developers</loc></url>
+  <url><loc>https://qrv.network/docs/issuers</loc></url>
+  <url><loc>https://qrv.network/docs/overview</loc></url>
+  <url><loc>https://qrv.network/docs/overview/what-is-qr-v</loc></url>
+  <url><loc>https://qrv.network/docs/protocol</loc></url>
+  <url><loc>https://qrv.network/docs/registry</loc></url>
+  <url><loc>https://qrv.network/docs/verification</loc></url>
   <url><loc>https://qrv.network/enterprise</loc></url>
-  <url><loc>https://qrv.network/pricing</loc></url>
-  <url><loc>https://qrv.network/resources</loc></url>
-  <url><loc>https://qrv.network/network</loc></url>
-  <url><loc>https://qrv.network/status</loc></url>
-  <url><loc>https://qrv.network/company</loc></url>
-  <url><loc>https://qrv.network/support</loc></url>
+  <url><loc>https://qrv.network/how-it-works</loc></url>
+  <url><loc>https://qrv.network/issuer</loc></url>
+  <url><loc>https://qrv.network/issuer/onboarding</loc></url>
   <url><loc>https://qrv.network/legal</loc></url>
+  <url><loc>https://qrv.network/network</loc></url>
+  <url><loc>https://qrv.network/pricing</loc></url>
+  <url><loc>https://qrv.network/products</loc></url>
+  <url><loc>https://qrv.network/products/api</loc></url>
+  <url><loc>https://qrv.network/products/asset-registration</loc></url>
+  <url><loc>https://qrv.network/products/certificate-verification</loc></url>
+  <url><loc>https://qrv.network/products/document-verification</loc></url>
+  <url><loc>https://qrv.network/products/enterprise</loc></url>
+  <url><loc>https://qrv.network/products/financial-records</loc></url>
+  <url><loc>https://qrv.network/products/identity-verification</loc></url>
+  <url><loc>https://qrv.network/products/membership-verification</loc></url>
+  <url><loc>https://qrv.network/products/product-authentication</loc></url>
+  <url><loc>https://qrv.network/products/property-records</loc></url>
+  <url><loc>https://qrv.network/products/verified-contact-card</loc></url>
+  <url><loc>https://qrv.network/products/white-label</loc></url>
+  <url><loc>https://qrv.network/protocol</loc></url>
+  <url><loc>https://qrv.network/registry</loc></url>
+  <url><loc>https://qrv.network/security</loc></url>
+  <url><loc>https://qrv.network/solutions</loc></url>
+  <url><loc>https://qrv.network/solutions/agents</loc></url>
+  <url><loc>https://qrv.network/solutions/assets</loc></url>
+  <url><loc>https://qrv.network/solutions/business</loc></url>
+  <url><loc>https://qrv.network/solutions/certificates</loc></url>
+  <url><loc>https://qrv.network/solutions/documents</loc></url>
+  <url><loc>https://qrv.network/solutions/education</loc></url>
+  <url><loc>https://qrv.network/solutions/financial-records</loc></url>
+  <url><loc>https://qrv.network/solutions/government</loc></url>
+  <url><loc>https://qrv.network/solutions/identity</loc></url>
+  <url><loc>https://qrv.network/solutions/membership</loc></url>
+  <url><loc>https://qrv.network/solutions/products</loc></url>
+  <url><loc>https://qrv.network/solutions/property</loc></url>
+  <url><loc>https://qrv.network/standards</loc></url>
+  <url><loc>https://qrv.network/status</loc></url>
+  <url><loc>https://qrv.network/store</loc></url>
+  <url><loc>https://qrv.network/support</loc></url>
+  <url><loc>https://qrv.network/use-cases</loc></url>
+  <url><loc>https://qrv.network/verify</loc></url>
+  <url><loc>https://qrv.network/verify/help</loc></url>
+  <url><loc>https://qrv.network/verify/verification-states</loc></url>
 </urlset>
