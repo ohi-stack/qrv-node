@@ -32,3 +32,17 @@ if (unsafe.length) {
   process.exit(1);
 }
 console.log('Patched @grpc/grpc-js versions verified:', JSON.stringify(found));
+
+// Confirm the actual websocket-driver resolution, not merely the package.json override.
+const ws=JSON.parse(execFileSync('npm',['ls','websocket-driver','--all','--json'],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
+const wsFound=[];
+function visitWs(node,path=[]){
+  for(const [name,child] of Object.entries(node.dependencies||{})){
+    const next=[...path,name];
+    if(name==='websocket-driver')wsFound.push({version:child.version,path:next.join(' > ')});
+    visitWs(child,next);
+  }
+}
+visitWs(ws);
+if(!wsFound.length||wsFound.some(item=>item.version!=='0.8.3'))throw new Error('Expected patched websocket-driver 0.8.3: '+JSON.stringify(wsFound));
+console.log('Patched websocket-driver versions verified:',JSON.stringify(wsFound));
