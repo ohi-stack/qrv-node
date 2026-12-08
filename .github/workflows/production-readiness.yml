@@ -55,11 +55,22 @@ jobs:
       - name: Validate required local routes
         run: |
           set -euo pipefail
-          for path in / /healthz /version /verify /issuer /registry /docs /developers /pricing /status /security /about; do
+          for path in / /healthz /version /verify /issuer /registry /docs /developers /status /security /about; do
             code=$(curl -sS -o /tmp/response.txt -w '%{http_code}' "http://127.0.0.1:3000${path}")
             echo "$path -> $code"
             test "$code" -ge 200
             test "$code" -lt 400
+          done
+
+      - name: Validate fail-closed commercial routes without API
+        run: |
+          set -euo pipefail
+          for path in /pricing /store /billing; do
+            code=$(curl -sS -o /tmp/commerce.html -w '%{http_code}' "http://127.0.0.1:3000${path}")
+            echo "$path -> $code"
+            test "$code" -eq 503
+            grep -Fq 'Checkout is currently unavailable' /tmp/commerce.html
+            if grep -Fq 'Continue to Stripe Checkout' /tmp/commerce.html; then exit 1; fi
           done
 
       - name: Validate fail-closed readiness without API
