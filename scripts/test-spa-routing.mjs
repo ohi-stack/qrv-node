@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import {developerPages} from '../src/developer-pages.js';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const port = Number(process.env.QRV_TEST_PORT || 39091);
@@ -65,7 +66,7 @@ try {
     const commercial=await assertHtml(path,'Checkout is currently unavailable','id="root"');
     if(commercial.status!==503||commercial.headers.get('cache-control')!=='no-store')throw new Error('Billing route must fail closed when provider catalog is unavailable');
   }
-  await assertHtml('/protocol', '<h1>QRVP-1</h1>', 'id="root"');
+  await assertHtml('/protocol', '<h1>QRVP-1 protocol — implementation notes</h1>', 'id="root"');
   await assertHtml('/products/certificate-verification', '<h1>Certificate verification</h1>', 'id="root"');
   await assertHtml('/solutions/education', '<h1>Education and training</h1>', 'id="root"');
   await assertHtml('/docs/overview/what-is-qr-v', '<h1>What is QR-V?</h1>', 'id="root"');
@@ -76,6 +77,12 @@ try {
     const response=await assertHtml(route,'<h1>','id="root"');
     if(response.status!==200)throw new Error('Editorial route not available: '+route);
   }
+  for(const [route,definition] of Object.entries(developerPages)){
+    const response=await assertHtml(route,'<title>'+definition.title.replaceAll('&','&amp;').replaceAll("'","&#039;")+'</title>','id="root"');
+    if(response.status!==200)throw new Error('Developer route failed: '+route);
+  }
+  await assertHtml('/developers/quickstart','<pre style=','id="root"');
+  await assertHtml('/developers/verification','AbortSignal.timeout(10000)','id="root"');
   const sitemap=await fetch(base+'/sitemap.xml');
   const xml=await sitemap.text();
   if(sitemap.status!==200||!xml.includes('https://qrv.network/products/certificate-verification')||xml.includes('https://qrv.network/verify/scan')||xml.includes('https://qrv.network/issuer/dashboard'))throw new Error('Sitemap must advertise only implemented public surfaces');

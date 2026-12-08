@@ -5,6 +5,30 @@
   <url><loc>https://qrv.network/api-reference</loc></url>
   <url><loc>https://qrv.network/certificate-verification</loc></url>
   <url><loc>https://qrv.network/developers</loc></url>
+  <url><loc>https://qrv.network/developers/agents</loc></url>
+  <url><loc>https://qrv.network/developers/agents/examples</loc></url>
+  <url><loc>https://qrv.network/developers/agents/overview</loc></url>
+  <url><loc>https://qrv.network/developers/agents/security</loc></url>
+  <url><loc>https://qrv.network/developers/agents/verification</loc></url>
+  <url><loc>https://qrv.network/developers/api-keys</loc></url>
+  <url><loc>https://qrv.network/developers/examples</loc></url>
+  <url><loc>https://qrv.network/developers/examples/issue</loc></url>
+  <url><loc>https://qrv.network/developers/examples/revoke</loc></url>
+  <url><loc>https://qrv.network/developers/examples/verify</loc></url>
+  <url><loc>https://qrv.network/developers/examples/webhooks</loc></url>
+  <url><loc>https://qrv.network/developers/get-started</loc></url>
+  <url><loc>https://qrv.network/developers/issuance</loc></url>
+  <url><loc>https://qrv.network/developers/quickstart</loc></url>
+  <url><loc>https://qrv.network/developers/rate-limits</loc></url>
+  <url><loc>https://qrv.network/developers/registry</loc></url>
+  <url><loc>https://qrv.network/developers/revocation</loc></url>
+  <url><loc>https://qrv.network/developers/sdks</loc></url>
+  <url><loc>https://qrv.network/developers/sdks/javascript</loc></url>
+  <url><loc>https://qrv.network/developers/sdks/node</loc></url>
+  <url><loc>https://qrv.network/developers/sdks/rest</loc></url>
+  <url><loc>https://qrv.network/developers/sdks/typescript</loc></url>
+  <url><loc>https://qrv.network/developers/security</loc></url>
+  <url><loc>https://qrv.network/developers/webhooks</loc></url>
   <url><loc>https://qrv.network/docs</loc></url>
   <url><loc>https://qrv.network/docs/api-reference</loc></url>
   <url><loc>https://qrv.network/docs/developers</loc></url>
@@ -12,8 +36,13 @@
   <url><loc>https://qrv.network/docs/overview</loc></url>
   <url><loc>https://qrv.network/docs/overview/what-is-qr-v</loc></url>
   <url><loc>https://qrv.network/docs/protocol</loc></url>
+  <url><loc>https://qrv.network/docs/protocol/identifiers</loc></url>
+  <url><loc>https://qrv.network/docs/protocol/signatures</loc></url>
   <url><loc>https://qrv.network/docs/registry</loc></url>
   <url><loc>https://qrv.network/docs/verification</loc></url>
+  <url><loc>https://qrv.network/docs/verification/fail-closed</loc></url>
+  <url><loc>https://qrv.network/docs/verification/qvs-1</loc></url>
+  <url><loc>https://qrv.network/docs/verification/states</loc></url>
   <url><loc>https://qrv.network/enterprise</loc></url>
   <url><loc>https://qrv.network/how-it-works</loc></url>
   <url><loc>https://qrv.network/issuer</loc></url>
@@ -35,6 +64,12 @@
   <url><loc>https://qrv.network/products/verified-contact-card</loc></url>
   <url><loc>https://qrv.network/products/white-label</loc></url>
   <url><loc>https://qrv.network/protocol</loc></url>
+  <url><loc>https://qrv.network/protocol/cryptography</loc></url>
+  <url><loc>https://qrv.network/protocol/identifier-specification</loc></url>
+  <url><loc>https://qrv.network/protocol/lifecycle</loc></url>
+  <url><loc>https://qrv.network/protocol/qr-vp-1</loc></url>
+  <url><loc>https://qrv.network/protocol/qvs-1</loc></url>
+  <url><loc>https://qrv.network/protocol/verification-model</loc></url>
   <url><loc>https://qrv.network/registry</loc></url>
   <url><loc>https://qrv.network/security</loc></url>
   <url><loc>https://qrv.network/solutions</loc></url>
