@@ -64,10 +64,17 @@ try {
     const commercial=await assertHtml(path,'Checkout is currently unavailable','id="root"');
     if(commercial.status!==503||commercial.headers.get('cache-control')!=='no-store')throw new Error('Billing route must fail closed when provider catalog is unavailable');
   }
-  await assertHtml('/protocol', 'id="root"');
-  await assertHtml('/products/certificate-verification', 'id="root"');
-  await assertHtml('/solutions/education', 'id="root"');
-  await assertHtml('/docs/overview/what-is-qr-v', 'id="root"');
+  await assertHtml('/protocol', '<h1>QRVP-1</h1>', 'id="root"');
+  await assertHtml('/products/certificate-verification', '<h1>Certificate verification</h1>', 'id="root"');
+  await assertHtml('/solutions/education', '<h1>Education and training</h1>', 'id="root"');
+  await assertHtml('/docs/overview/what-is-qr-v', '<h1>What is QR-V?</h1>', 'id="root"');
+  await assertHtml('/issuer/onboarding', '<h1>Get started as an issuer</h1>', 'id="root"');
+  await assertHtml('/support', '<h1>QR-V support center</h1>', 'id="root"');
+  await assertHtml('/legal', '<h1>Legal information</h1>', 'id="root"');
+  const unfinished=await assertHtml('/verify/scan','Capability not available','id="root"');
+  if(unfinished.status!==501)throw new Error('Unimplemented route must not become a successful verification or homepage');
+  const unknown=await assertHtml('/unrecognized-route-example','Page not found','id="root"');
+  if(unknown.status!==404)throw new Error('Unknown page must return 404');
 
   await assertHtml('/verify', 'Verify a QR-V record', 'id="root"');
   await assertHtml('/registry', 'Public Registry Lookup', 'id="root"');
