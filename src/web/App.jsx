@@ -55,7 +55,7 @@ const navGroups = [
   { label: 'Solutions', items: [['All solutions','/solutions'],['Education','/solutions/education'],['Business','/solutions/business'],['Property','/solutions/property'],['Agents','/solutions/agents']] },
   { label: 'Developers', items: [['Developer portal','/developers'],['API reference','/api-reference'],['Agent interoperability','/solutions/agents'],['Security','/security']] },
   { label: 'Documentation', items: [['Documentation','/docs'],['What is QR-V?','/docs/overview/what-is-qr-v'],['QRVP-1','/protocol'],['Verification states','/verify/verification-states'],['QVS-1.0','/standards']] },
-  { label: 'Pricing', items: [['Plans and pricing','/pricing'],['Store','/store'],['Issuer login','/issuer/login'],['Get started','/issuer/onboarding']] },
+  { label: 'Pricing', items: [['Plans and pricing','/pricing'],['Store','/store'],['Issuer Portal','/issuer/login'],['Get started','/issuer/onboarding']] },
   { label: 'About', items: [['About QR-V','/about'],['Public registry','/registry'],['Network status','/status'],['Support','/support'],['Legal information','/legal']] }
 ];
 
