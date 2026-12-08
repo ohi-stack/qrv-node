@@ -71,6 +71,13 @@ try {
   await assertHtml('/issuer/onboarding', '<h1>Get started as an issuer</h1>', 'id="root"');
   await assertHtml('/support', '<h1>QR-V support center</h1>', 'id="root"');
   await assertHtml('/legal', '<h1>Legal information</h1>', 'id="root"');
+  for(const route of ["/products/certificate-verification","/products/document-verification","/products/identity-verification","/products/membership-verification","/products/product-authentication","/products/asset-registration","/products/property-records","/products/financial-records","/products/verified-contact-card","/products/api","/products/enterprise","/products/white-label","/solutions/education","/solutions/government","/solutions/business","/solutions/identity","/solutions/membership","/solutions/certificates","/solutions/documents","/solutions/products","/solutions/property","/solutions/financial-records","/solutions/assets","/solutions/agents","/products","/solutions"]) {
+    const response=await assertHtml(route,'<h1>','id="root"');
+    if(response.status!==200)throw new Error('Editorial route not available: '+route);
+  }
+  const sitemap=await fetch(base+'/sitemap.xml');
+  const xml=await sitemap.text();
+  if(sitemap.status!==200||!xml.includes('https://qrv.network/products/certificate-verification')||xml.includes('https://qrv.network/verify/scan')||xml.includes('https://qrv.network/issuer/dashboard'))throw new Error('Sitemap must advertise only implemented public surfaces');
   const unfinished=await assertHtml('/verify/scan','Capability not available','id="root"');
   if(unfinished.status!==501)throw new Error('Unimplemented route must not become a successful verification or homepage');
   const unknown=await assertHtml('/unrecognized-route-example','Page not found','id="root"');
