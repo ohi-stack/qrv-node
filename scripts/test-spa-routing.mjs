@@ -8,6 +8,7 @@ const child = spawn(process.execPath, ['server.js'], {
     ...process.env,
     NODE_ENV: 'production',
     QRV_ADMIN_READONLY_ENABLED: 'false',
+    QRV_CUSTOMER_PORTAL_ENABLED: 'false',
     SESSION_SECRET: 'local-regression-test-secret-not-for-production',
     ISSUER_ACCESS_CODE: 'local-regression-test-code',
     QRV_PLATFORM_API_KEY: 'local-regression-test-api-key',
@@ -87,6 +88,18 @@ try {
   if((await post({_csrf:token,recordType:'certificate'},'https://untrusted.example')).status!==403)throw new Error('Cross-origin issuer mutation accepted');
   if((await post({_csrf:token,recordType:'certificate'})).status!==422)throw new Error('Incomplete certificate accepted');
   if((await post({_csrf:token,recordType:'certificate',owner:'Test',title:'Test',expirationDate:'2026-02-30'})).status!==422)throw new Error('Invalid calendar date accepted');
+  const portalPath=base+'/issuer/billing/portal';
+  const anonymousPortal=await fetch(portalPath,{method:'POST',redirect:'manual'});
+  if(anonymousPortal.status!==303||anonymousPortal.headers.get('location')!=='/issuer')throw new Error('Anonymous portal request must require issuer authentication');
+  const portalPost=(data,origin=base)=>fetch(portalPath,{method:'POST',headers:{cookie,origin},body:new URLSearchParams(data),redirect:'manual'});
+  if((await portalPost({})).status!==403)throw new Error('Missing portal CSRF token accepted');
+  if((await portalPost({_csrf:token},'https://untrusted.example')).status!==403)throw new Error('Cross-origin portal request accepted');
+  const disabledPortal=await portalPost({_csrf:token});
+  if(disabledPortal.status!==503||disabledPortal.headers.get('cache-control')!=='no-store')throw new Error('Disabled portal must fail closed');
+  const manage=await fetch(base+'/issuer/billing/manage',{headers:{cookie},redirect:'manual'});
+  if(manage.status!==503)throw new Error('Disabled portal management page must fail closed');
+  const directPortal=await fetch(base+'/api/v1/billing/portal/session',{method:'POST',headers:{'content-type':'application/json'},body:'{}',redirect:'manual'});
+  if(directPortal.status!==404)throw new Error('Public platform proxy must block direct portal creation');
   const records=await fetch(base+'/issuer/records',{headers:{cookie},redirect:'manual'});
   if(records.status!==503)throw new Error('Unavailable issuer records must fail visibly');
 
