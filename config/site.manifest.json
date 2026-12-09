@@ -4,7 +4,8 @@
   "protocol": "QRVP-1",
   "standard": "QVS-1.0",
   "service": "qrv-platform",
-  "publicRoutes": ["/", "/protocol", "/how-it-works", "/verify", "/registry", "/explorer", "/use-cases", "/developers", "/docs", "/api-reference", "/pricing", "/status", "/network", "/store", "/about", "/security", "/standards", "/enterprise", "/certificate-verification", "/contact", "/terms", "/privacy"],
+  "publicRoutes": ["/", "/protocol", "/how-it-works", "/verify", "/registry", "/use-cases", "/developers", "/docs", "/api-reference", "/pricing", "/status", "/network", "/store", "/about", "/security", "/standards", "/enterprise", "/certificate-verification", "/support", "/legal"],
+  "legacyMarketingPaths": {"/contact": "/support", "/terms": "/legal/terms", "/privacy": "/legal/privacy", "/explorer": "/registry"},
   "issuerRoutes": ["/issuer", "/issuer/dashboard", "/issuer/records", "/issuer/records/new", "/issuer/logout"],
   "healthRoutes": ["/health", "/healthz", "/readyz", "/version"],
   "canonicalServices": {
