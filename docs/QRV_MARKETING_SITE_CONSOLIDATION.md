@@ -46,3 +46,14 @@ Target public origin: `https://qrv.network`
 ```
 
 Do not delete or archive `qrv-marketing-site` until the remaining deployment and live-acceptance evidence is recorded.
+
+## December 8, 2026 — final source-level consolidation candidate
+
+- Baseline main: `d3845036e0b8cf5124531ead604b5a7a91714afb`. The complete 30-file marketing snapshot remains immutable under `sites/imports/qrv-marketing-site/`; `npm run check:site-import` validates Git blob hashes.
+- The active frontend is `src/web/`; the original legacy components are preserved, not executed.
+- Legacy routes: `/contact` → `/support`, `/explorer` → `/registry`, `/terms` → `/legal/terms`, `/privacy` → `/legal/privacy`. Each is a 308 alias. Until approved policy text is supplied, legal destinations return an explicit 503, no-store, noindex notice rather than an agreement.
+- The 93-URL active sitemap is checked against the runtime list and both historical sitemap files; redirect aliases and unpublished legal policies are excluded. Conditional commerce/issuer availability remains subject to runtime readiness.
+- Regression tests cover GET/HEAD aliases and legal fail-closed behavior. No source, test, or live acceptance result is claimed merely because code has been committed.
+- Original Sites V12 exact rendered parity remains unverified; obtain the exact reference export or owner-approved visual change record. Desktop/mobile screenshot and accessibility acceptance are separate.
+- Before archiving: approve and publish terms/privacy, provide operational support intake, pass exact-head CI and build integrity, confirm Hostinger domain binding, pass real authorized issuance → QR → VERIFIED → revocation → REVOKED and audit checks, and obtain human release approval.
+- The shared integration/multi-builder branch was 104 commits behind and 4 ahead of main when inspected. A fresh isolated integration branch is used to avoid overwriting its unrelated work. No main write or archive action is authorized by this candidate.
