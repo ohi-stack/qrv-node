@@ -38,7 +38,7 @@ npm run build
 npm start
 ```
 
-**Hostinger workaround if the Express build selector only exposes None:** Set the server-side hosting environment variable `QRV_HOSTINGER_BUILD_ON_INSTALL=true` and retain `NPM_CONFIG_INCLUDE=dev` if the host omits build tools. The root postinstall script verifies the locked native build package, builds the existing Vite frontend, and checks the compiled artifacts. Without the exact opt-in the hook does not build. The normal CI integrity gateway still uses `npm ci --ignore-scripts` followed by its existing verified build. Do not change the Express preset, protected startup checks, API binding or credentials. If the opt-in build or validation fails, publishing must fail; do not disable the compiled frontend check.
+**Hostinger workaround if the Express build selector only exposes None:** Set the server-side hosting environment variable `QRV_HOSTINGER_BUILD_ON_INSTALL=true` and retain `NPM_CONFIG_INCLUDE=dev` if the host omits build tools. The root postinstall script runs the existing registry/TLS/environment preflight, verifies the locked native build package, builds the existing Vite frontend, and checks the compiled artifacts. Without the exact opt-in the hook does not build. The normal CI integrity gateway still uses `npm ci --ignore-scripts` followed by its existing verified build. Do not change the Express preset, protected startup checks, API binding or credentials. If the opt-in build or validation fails, publishing must fail; do not disable the compiled frontend check.
 
 After deployment:
 
