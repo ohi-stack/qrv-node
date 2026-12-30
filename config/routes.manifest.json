@@ -370,6 +370,12 @@
       "standard": "QVS-1.0"
     }
   ],
+  "legacyMarketingPaths": {
+    "/contact": "/support",
+    "/terms": "/legal/terms",
+    "/privacy": "/legal/privacy",
+    "/explorer": "/registry"
+  },
   "legacyRedirects": {
     "verify.qrv.network": "/verify",
     "registry.qrv.network": "/registry",

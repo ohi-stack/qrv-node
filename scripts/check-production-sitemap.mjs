@@ -95,3 +95,31 @@ if (manifest.qrEncodingTemplate !== 'https://qrv.network/verify/{QRVID}') {
 }
 
 console.log(`[production-sitemap] OK: ${allRoutes.length} unique public route definitions across ${requiredFamilies.length} families; ${requiredTier1.length} Tier 1 routes`);
+
+ // Verify historical marketing sitemap coverage and keep runtime/static publication in sync.
+const read = (relative) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
+const publicOrigin = manifest.architecture.publicPlatform;
+const parsePaths = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,url]) => {
+  if (!url.startsWith(publicOrigin + '/')) fail('unexpected sitemap origin: ' + url);
+  return url.slice(publicOrigin.length);
+});
+const activePaths = parsePaths(read('../src/web/public/sitemap.xml'));
+const activeSet = new Set(activePaths);
+if (activeSet.size !== activePaths.length) fail('duplicate active sitemap URL');
+const runtimeMatch = read('../server.js').match(/app\.get\('\/sitemap\.xml',\(_q,r\)=>\{const p=(\[[^\n]*?\]);/);
+if (!runtimeMatch) fail('runtime sitemap list not found; update parity check with runtime implementation');
+if (JSON.stringify(JSON.parse(runtimeMatch[1])) !== JSON.stringify(activePaths)) fail('runtime and static sitemap lists differ');
+const expectedMarketingAliases = {'/contact':'/support','/terms':'/legal/terms','/privacy':'/legal/privacy','/explorer':'/registry'};
+const siteManifest = JSON.parse(read('../config/site.manifest.json'));
+for (const [legacy,target] of Object.entries(expectedMarketingAliases)) {
+  if (manifest.legacyMarketingPaths?.[legacy] !== target || siteManifest.legacyMarketingPaths?.[legacy] !== target) fail('legacy marketing mapping mismatch: '+legacy);
+  if (activeSet.has(legacy)) fail('redirect alias advertised as canonical: '+legacy);
+  if (['/legal/terms','/legal/privacy'].includes(target)) {
+    if (activeSet.has(target)) fail('unapproved policy advertised as canonical: '+target);
+  } else if (!activeSet.has(target)) fail('legacy target missing from active sitemap: '+target);
+}
+for (const file of ['public/sitemap.xml','sitemap.xml']) {
+  const original = parsePaths(read('../sites/imports/qrv-marketing-site/'+file));
+  for (const route of original) if (!activeSet.has(route) && !Object.hasOwn(expectedMarketingAliases,route)) fail('unmapped historical marketing URL: '+route);
+}
+console.log('[production-sitemap] historical URL coverage and static/runtime parity verified: '+activePaths.length+' canonical URLs');
