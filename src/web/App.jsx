@@ -51,9 +51,9 @@ function QRMark() {
 }
 
 const navGroups = [
-  { label: 'Products', items: [['All products','/products'],['Certificates','/products/certificate-verification'],['Documents','/products/document-verification'],['Membership','/products/membership-verification'],['QR-V Wallet','/wallet']] },
+  { label: 'Products', items: [['All products','/products'],['Certificates','/products/certificate-verification'],['Documents','/products/document-verification'],['Membership','/products/membership-verification'],['Asset registration','/products/asset-registration'],['QR-V Wallet','/wallet']] },
   { label: 'Solutions', items: [['All solutions','/solutions'],['Education','/solutions/education'],['Business','/solutions/business'],['Property','/solutions/property'],['Agents','/solutions/agents']] },
-  { label: 'Developers', items: [['Developer portal','/developers'],['Quickstart','/developers/quickstart'],['API reference','/api-reference'],['Integration examples','/developers/examples'],['Agent interoperability','/solutions/agents'],['Security','/security']] },
+  { label: 'Developers', items: [['Developer portal','/developers'],['Quickstart','/developers/quickstart'],['API reference','/api-reference'],['Integration examples','/developers/examples'],['SDK examples','/developers/sdks'],['Agent interoperability','/solutions/agents'],['Security','/security']] },
   { label: 'Documentation', items: [['Documentation','/docs'],['What is QR-V?','/docs/overview/what-is-qr-v'],['QRVP-1','/protocol'],['Verification states','/verify/verification-states'],['QVS-1.0','/standards']] },
   { label: 'Pricing', items: [['Plans and pricing','/pricing'],['Store','/store'],['Issuer Portal','/issuer/login'],['Get started','/issuer/onboarding']] },
   { label: 'About', items: [['About QR-V','/about'],['Public registry','/registry'],['Network status','/status'],['Support','/support'],['Legal information','/legal']] }
@@ -116,7 +116,7 @@ function Header() {
     <>
       <header className="site-header">
         <a className="brand" href="/" aria-label="QR-V home">
-          <img src="/qrv-logo.svg" alt="QR-V Global Verification Network" />
+          <img src="/brand/qrv-logo-on-light.png" alt="QR-V Global Verification Network" width={1389} height={533} />
         </a>
         <DesktopNav />
         <div className="header-actions">
@@ -504,7 +504,7 @@ export default function App() {
                   <span className="product-type">{index === 0 ? 'Launch product' : ['Identity', 'Records', 'Commerce', 'Assets', 'Events'][index - 1]}</span>
                   <h3>{title}</h3>
                   <p>{text}</p>
-                  <a href="/use-cases">Explore use case <ArrowRight size={15} /></a>
+                  {index === 4 ? <a href="/products/asset-registration">Explore asset registration <ArrowRight size={15} /></a> : <a href="/use-cases">Explore use case <ArrowRight size={15} /></a>}
                 </article>
               ))}
             </div>
@@ -520,7 +520,7 @@ export default function App() {
                 <div><span>Verifications</span><strong>8,421</strong><small>30 days</small></div>
                 <div><span>Revoked</span><strong>12</strong><small>0.9%</small></div>
               </div>
-              <div className="mini-table">
+              <div className="mini-table" tabIndex={0} role="region" aria-label="Illustrative issuer record table">
                 <div><strong>QRVID</strong><strong>Record</strong><strong>Status</strong></div>
                 <div><span>…000001</span><span>Safety Certificate</span><span className="mini-state verified">Verified</span></div>
                 <div><span>…000142</span><span>Member Credential</span><span className="mini-state verified">Verified</span></div>
@@ -559,11 +559,11 @@ export default function App() {
           <div className="page-shell developer-layout">
             <div>
               <p className="eyebrow cyan">Developer access</p>
-              <h2>Verification infrastructure with a clear contract.</h2>
-              <p>Integrate QR-V through deterministic REST responses, documented statuses, issuer APIs, and the QRVP-1 protocol model.</p>
-              <a className="button secondary" href="/developers">Open developer portal</a>
+              <h2>Build applications with QR-V.</h2>
+              <p>Integrate QR-V through the canonical REST contract, documented lifecycle states, and QRVP-1. Start with tested read-only examples in JavaScript, TypeScript and Node.js; no published SDK package is asserted.</p>
+              <div className="developer-entry-actions"><a className="button primary" href="/developers">Open developer portal</a><a className="button secondary" href="/docs">Read docs</a><a className="button secondary" href="/developers/sdks">SDK examples</a></div>
             </div>
-            <pre className="code-card"><code>{`GET https://qrv.network/api/v1/verify/${QRV_CONFIG.demoQrvid}\n\n{\n  "status": "VERIFIED",\n  "integrity": {\n    "hashValid": true,\n    "signatureState": "PENDING_ED25519"\n  }\n}`}</code></pre>
+            <div><pre className="code-card"><code>{`# Read-only verification; substitute an authorized QRVID\ncurl --max-time 10 --header "Accept: application/json" "https://api.qrv.network/api/v1/verify/QRV-REPLACE-WITH-REAL-ID"`}</code></pre><p className="developer-contract-note">Inspect HTTP status, the matching QRVID and returned state. Never interpret an unavailable response as verified. Ed25519 signature validation is not enabled.</p></div>
           </div>
         </section>
 
@@ -606,12 +606,12 @@ export default function App() {
       <footer className="site-footer">
         <div className="page-shell footer-grid">
           <div className="footer-brand">
-            <img src="/qrv-logo.svg" alt="QR-V Global Verification Network" />
+            <img src="/brand/qrv-logo-on-dark.png" alt="QR-V Global Verification Network" width={1077} height={375} loading="lazy" />
             <p>Registry-backed verification infrastructure for records that need to be trusted.</p>
             <small>QRVP-1 Protocol · QVS-1.0 Standard</small>
           </div>
           <div><strong>Platform</strong><a href="/verify">Verify</a><a href="/registry">Registry</a><a href="/wallet">Wallet</a><a href="/issuer">Issuer access</a><a href="/status">Network status</a></div>
-          <div><strong>Build</strong><a href="/protocol">Protocol</a><a href="/developers">Developers</a><a href="/docs">Documentation</a><a href="/security">Security</a></div>
+          <div><strong>Build</strong><a href="/protocol">Protocol</a><a href="/developers">Developers</a><a href="/docs">Documentation</a><a href="/developers/sdks">SDK examples</a><a href="/security">Security</a></div>
           <div><strong>Organization</strong><a href="/about">About</a><a href="/pricing">Pricing</a><a href="/support">Contact</a><a href="/legal">Legal information</a></div>
         </div>
         <div className="page-shell footer-bottom">© 2026 ONEGODIAN, LLC. All rights reserved. Founded and originated by Gregory L. Jones, also known as One Gregory Onegodian™.</div>

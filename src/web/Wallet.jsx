@@ -39,7 +39,7 @@ export default function Wallet(){
     const uid=user?.uid;if(!uid)return;
     try{await deleteVerificationBookmark(uid,id);}catch{if(active.current===uid)setError('Unable to remove reference.');}
   }
-  return <div><header className="site-header"><a className="brand" href="/"><img src="/qrv-logo.svg" alt="QR-V Global Verification Network"/></a><a href="/verify">Verify a record</a>{user&&<button className="button secondary" onClick={()=>logoutUser().catch(()=>setError('Sign out failed'))}>Sign out</button>}</header>
+  return <div><header className="site-header"><a className="brand" href="/"><img src="/brand/qrv-logo-on-light.png" alt="QR-V Global Verification Network" width={1389} height={533}/></a><a href="/verify">Verify a record</a>{user&&<button className="button secondary" onClick={()=>logoutUser().catch(()=>setError('Sign out failed'))}>Sign out</button>}</header>
     <main className="section"><div className="page-shell"><p className="eyebrow cyan">Credential holder workspace</p><h1>QR-V Wallet™</h1><p>Save verification references, check their current registry status and share public verification links. A saved reference does not prove ownership or confer authority. No financial custody.</p>
     {error&&<p role="alert">{error}</p>}
     {loading?<p role="status">Checking account…</p>:!user?<div><p>Sign in to access your private saved references.</p><button className="button primary" onClick={()=>setOpen(true)}>Sign in or register</button></div>:<>
