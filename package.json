@@ -28,7 +28,8 @@
     "check:grpc": "node scripts/check-grpc-resolutions.mjs",
     "test:wallet": "node scripts/test-wallet.mjs",
     "test:rate-limit": "node scripts/test-rate-limit.mjs",
-    "test:developer": "node scripts/test-developer-examples.mjs"
+    "test:developer": "node scripts/test-developer-examples.mjs",
+    "postinstall": "node scripts/hostinger-postinstall.mjs"
   },
   "engines": {
     "node": ">=20"
