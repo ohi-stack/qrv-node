@@ -1,0 +1,55 @@
+/* QR-V presentation-only layer, shared by public SSR pages; protected forms remain unchanged. */
+.topbar{align-items:center;gap:20px;background:#061326}
+.topbar .brand{display:flex;flex:0 0 auto;align-items:center}
+.topbar .brand img{width:clamp(164px,19vw,242px);height:auto;display:block;object-fit:contain}
+.topbar .nav{justify-content:flex-end;align-items:center;gap:12px 16px;flex:1}
+.topbar .nav a{font-size:13px;font-weight:650;color:#d6e6fa}
+.topbar .nav a:hover,.topbar .nav a:focus-visible{color:#7fdcff}
+.qrv-branded-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.62fr);gap:30px;align-items:center}
+.qrv-branded-hero>div,.qrv-hero-logo{min-width:0}
+.qrv-branded-hero .qrv-hero-logo{display:block;max-width:100%;height:auto;width:100%;filter:drop-shadow(0 12px 35px rgba(19,127,235,.21))}
+.qrv-branded-page .hero{padding:64px clamp(18px,4vw,44px) 32px;margin-top:26px;border:1px solid #244d7e;border-radius:22px;background:radial-gradient(ellipse at 78% 12%,#173f84a0,transparent 66%),radial-gradient(circle at 15% 18%,#5ad5ff 0 1px,transparent 2px),radial-gradient(circle at 82% 70%,#63d3ff 0 1px,transparent 2px),linear-gradient(125deg,#081d40,#060c1d);background-size:auto,137px 137px,199px 199px,auto;box-shadow:0 14px 60px #0004}
+.qrv-branded-page .hero h1{margin:.4em 0 .35em;letter-spacing:-.045em;font-size:clamp(36px,5vw,56px)}
+.qrv-branded-page .hero strong,.qrv-eyebrow{font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:.14em;color:#7fdcff}
+.qrv-branded-page .btn{display:inline-flex;align-items:center;border-radius:9px;background:#8cdcff;color:#061a35;border:1px solid #8cdcff;line-height:1.4}
+.qrv-branded-page .btn.alt{color:#e8f5ff;background:#10233e;border-color:#4377ad}
+.qrv-branded-page .btn:hover,.qrv-branded-page .btn:focus-visible{box-shadow:0 0 0 3px #78c9ff55}
+.qrv-card-heading{font-size:clamp(24px,3vw,32px);margin:40px 0 16px}
+.qrv-branded-page .card{background:linear-gradient(145deg,#0d2545,#08182c);border-color:#335f954f}
+.qrv-branded-page .card h2{font-size:19px;margin-top:0}
+.qrv-branded-page .card p{font-size:16px}
+.qrv-branded-page .card a{color:#8edbff;font-weight:700}
+.qrv-presentation{margin:28px 0;padding:clamp(18px,4vw,32px);background:linear-gradient(130deg,#0b1f3f,#071328);border:1px solid #335f956f;border-radius:18px}
+.qrv-presentation h2{margin:10px 0 16px;font-size:clamp(24px,3vw,32px);line-height:1.18}
+.qrv-presentation h3{margin:0 0 10px;font-size:18px}
+.qrv-presentation p{font-size:16px;margin:10px 0;line-height:1.65}
+.qrv-presentation a{color:#8edbff}
+.qrv-presentation a.btn{color:#061a35}.qrv-presentation a.btn.alt{color:#e8f5ff}
+.qrv-presentation-grid,.qrv-capabilities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qrv-presentation-grid article,.qrv-capabilities article{padding:18px;border-radius:12px;border:1px solid #365f9599;background:#0b1a31}
+.qrv-capabilities span{display:inline-block;color:#8edbff;font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.qrv-flow{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0;padding:0}
+.qrv-flow li{display:flex;flex-direction:column;align-items:flex-start;padding:18px 12px;border:1px solid #326aa2;border-radius:12px;background:#0c2446;color:#e2f3ff;gap:8px;line-height:1.45}
+.qrv-flow li span{font:700 12px ui-monospace,monospace;color:#78d6ff}
+.qrv-flow li strong{font-size:16px}.qrv-flow li small{font-size:13px;color:#b7c7e2}
+.qrv-doc-search{display:grid;gap:8px}
+.qrv-doc-search label{font-size:14px;font-weight:750}
+.qrv-doc-search>div{display:flex;gap:8px}
+.qrv-doc-search input{flex:1;min-width:0;font-size:16px}
+.qrv-doc-search button{border-radius:9px;background:#8cdcff;color:#061a35;cursor:pointer}
+.qrv-doc-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:14px 0 0}
+.qrv-doc-results li{padding:12px 14px;border:1px solid #335f955f;background:#0a1830;border-radius:10px;min-width:0}
+.qrv-doc-results a{display:block;font-weight:750;font-size:16px}
+.qrv-doc-results span{display:block;font-size:14px;line-height:1.5;margin-top:5px}
+.qrv-notice{border-left:4px solid #8cdcff;padding:12px 16px;background:#0a1830;border-radius:6px}
+.qrv-concepts{padding:18px 22px;margin:24px 0;border:1px solid #335f956f;border-radius:15px;background:#0b1a31}
+.qrv-concepts summary{cursor:pointer;font-weight:750;color:#d6edff}
+.qrv-concepts p{font-size:15px;line-height:1.6}
+.qrv-art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.qrv-art-grid figure{margin:0;max-width:700px}
+.qrv-art-grid img{width:100%;height:auto;display:block;border:1px solid #335f95;border-radius:10px}
+.qrv-art-grid figcaption{color:#c8d7e9;font-weight:700;font-size:13px;margin-top:8px}
+@media(max-width:850px){.topbar{align-items:flex-start}.topbar .nav{justify-content:flex-start}.qrv-branded-hero{grid-template-columns:1fr}.qrv-branded-hero .qrv-hero-logo{max-width:400px;grid-row:1}.qrv-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.qrv-presentation-grid,.qrv-capabilities{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:14px}.topbar{padding:13px}.topbar .nav{gap:9px 12px}.topbar .nav a{font-size:12px}.qrv-branded-page .hero{padding:24px 16px}.qrv-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.qrv-doc-results{grid-template-columns:1fr}.qrv-doc-search>div{flex-wrap:wrap}.qrv-doc-search input,.qrv-doc-search button{width:100%}.qrv-concepts{padding:15px}.qrv-branded-page .actions .btn{width:100%;justify-content:center}}
+
+.qrv-branded-page .qrv-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:850px){.qrv-branded-page .qrv-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.qrv-branded-page .qrv-grid-4{grid-template-columns:1fr}}
