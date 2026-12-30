@@ -73,6 +73,16 @@ try {
   await assertHtml('/issuer/onboarding', '<h1>Get started as an issuer</h1>', 'id="root"');
   await assertHtml('/support', '<h1>QR-V support center</h1>', 'id="root"');
   await assertHtml('/legal', '<h1>Legal information</h1>', 'id="root"');
+  for (const [legacy,target] of Object.entries({'/contact':'/support','/terms':'/legal/terms','/privacy':'/legal/privacy','/explorer':'/registry'})) {
+    for (const method of ['GET','HEAD']) {
+      const response=await fetch(base+legacy,{method,redirect:'manual'});
+      if(response.status!==308||response.headers.get('location')!==target)throw new Error('Legacy marketing redirect failed: '+method+' '+legacy);
+    }
+  }
+  for(const [route,title] of [['/legal/terms','Terms of Service'],['/legal/privacy','Privacy Policy']]){
+    const response=await assertHtml(route,title+' — publication pending','id="root"');
+    if(response.status!==503||response.headers.get('cache-control')!=='no-store'||!response.headers.get('x-robots-tag')?.includes('noindex'))throw new Error('Unapproved legal policy must fail closed: '+route);
+  }
   for(const route of ["/products/certificate-verification","/products/document-verification","/products/identity-verification","/products/membership-verification","/products/product-authentication","/products/asset-registration","/products/property-records","/products/financial-records","/products/verified-contact-card","/products/api","/products/enterprise","/products/white-label","/solutions/education","/solutions/government","/solutions/business","/solutions/identity","/solutions/membership","/solutions/certificates","/solutions/documents","/solutions/products","/solutions/property","/solutions/financial-records","/solutions/assets","/solutions/agents","/products","/solutions"]) {
     const response=await assertHtml(route,'<h1>','id="root"');
     if(response.status!==200)throw new Error('Editorial route not available: '+route);
@@ -86,6 +96,9 @@ try {
   const sitemap=await fetch(base+'/sitemap.xml');
   const xml=await sitemap.text();
   if(sitemap.status!==200||!xml.includes('https://qrv.network/products/certificate-verification')||xml.includes('https://qrv.network/verify/scan')||xml.includes('https://qrv.network/issuer/dashboard'))throw new Error('Sitemap must advertise only implemented public surfaces');
+  for(const route of ['/contact','/terms','/privacy','/explorer','/legal/terms','/legal/privacy']){
+    if(xml.includes('https://qrv.network'+route+'</loc>')||xml.includes(base+route+'</loc>'))throw new Error('Noncanonical or unapproved route in sitemap: '+route);
+  }
   const unfinished=await assertHtml('/verify/scan','Capability not available','id="root"');
   if(unfinished.status!==501)throw new Error('Unimplemented route must not become a successful verification or homepage');
   const unknown=await assertHtml('/unrecognized-route-example','Page not found','id="root"');
