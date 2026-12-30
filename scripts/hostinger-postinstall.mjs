@@ -12,7 +12,8 @@ if (process.env.QRV_HOSTINGER_BUILD_ON_INSTALL !== 'true') {
     const result=spawnSync(command,args,{stdio:'inherit'});
     if(result.error||result.status!==0)throw new Error('QR-V hosting build stage failed: '+args.join(' '));
   }
-  // Keep the existing integrity gate: validate cached pinned native esbuild bytes before compiling.
+  // Keep both existing gates; reject environment overrides before validating cached native bytes.
+  run(process.execPath,['scripts/build-integrity.mjs','preflight']);
   run(process.execPath,['scripts/build-integrity.mjs','native']);
   run('npm',['run','build']);
   run('npm',['run','check:dist']);
