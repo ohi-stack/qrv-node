@@ -2,10 +2,19 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import {once} from 'node:events';
-import {limiterOptions} from '../src/limiter-options.js';
+import {limiterOptions,createRateLimitReporter} from '../src/limiter-options.js';
 import {trustedProxies} from '../src/trusted-proxies.js';
 
+let time=0;const logs=[];
+const reporter=createRateLimitReporter({now:()=>time,emit:event=>logs.push(event)});
+assert.equal(reporter('global'),true);assert.equal(reporter('global'),false);
+assert.equal(reporter('issuer-login'),true);assert.equal(reporter('untrusted arbitrary value'),false);
+time=59999;assert.equal(reporter('global'),false);time=60000;assert.equal(reporter('global'),true);
+assert.deepEqual(logs,[{event:'rate_limit_exceeded',policy:'global'},{event:'rate_limit_exceeded',policy:'issuer-login'},{event:'rate_limit_exceeded',policy:'global'}]);
+assert.doesNotThrow(()=>createRateLimitReporter({emit:()=>{throw Error('synthetic logging failure')}})('billing-portal'));
+assert.throws(()=>limiterOptions(5,'untrusted arbitrary value'));
 assert.equal(Object.getPrototypeOf(limiterOptions(5)),null);
+assert.equal(Object.getPrototypeOf(limiterOptions(5,'issuer-login')),null);
 assert.throws(()=>limiterOptions(0));
 assert.equal(trustedProxies({}),false);
 assert.deepEqual(trustedProxies({QRV_TRUSTED_PROXY_CIDRS:'127.0.0.1,::1'}),['127.0.0.1','::1']);
@@ -16,7 +25,7 @@ let defaultLimiter,explicitLimiter;
 try{
   Object.defineProperty(Object.prototype,'max',{value:1000000000,configurable:true,writable:true});
   defaultLimiter=rateLimit({windowMs:60000});
-  explicitLimiter=rateLimit(limiterOptions(5));
+  explicitLimiter=rateLimit(limiterOptions(5,'issuer-login'));
 }finally{delete Object.prototype.max;}
 app.get('/default',defaultLimiter,(_q,r)=>r.send('ok'));
 app.get('/explicit',explicitLimiter,(_q,r)=>r.send('ok'));
