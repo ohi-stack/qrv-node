@@ -93,9 +93,14 @@ try {
   }
   await assertHtml('/developers/quickstart','<pre style=','id="root"');
   await assertHtml('/developers/verification','AbortSignal.timeout(10000)','id="root"');
+  // Confirm MIME and content at the real Express endpoints, not a SPA fallback.
+  const robots=await fetch(base+'/robots.txt');
+  if(robots.status!==200||!robots.headers.get('content-type')?.startsWith('text/plain')||!(await robots.text()).includes('Sitemap: https://qrv.network/sitemap.xml'))throw new Error('Canonical robots.txt route invalid');
+  const manifest=await fetch(base+'/site.webmanifest');
+  if(manifest.status!==200||!manifest.headers.get('content-type')?.startsWith('application/manifest+json')||(await manifest.json()).start_url!=='/')throw new Error('Canonical web manifest route invalid');
   const sitemap=await fetch(base+'/sitemap.xml');
   const xml=await sitemap.text();
-  if(sitemap.status!==200||!xml.includes('https://qrv.network/products/certificate-verification')||xml.includes('https://qrv.network/verify/scan')||xml.includes('https://qrv.network/issuer/dashboard'))throw new Error('Sitemap must advertise only implemented public surfaces');
+  if(sitemap.status!==200||!sitemap.headers.get('content-type')?.includes('xml')||!xml.includes('https://qrv.network/products/certificate-verification')||xml.includes('https://qrv.network/verify/scan')||xml.includes('https://qrv.network/issuer/dashboard'))throw new Error('Sitemap must advertise only implemented public surfaces');
   for(const route of ['/contact','/terms','/privacy','/explorer','/legal/terms','/legal/privacy']){
     if(xml.includes('https://qrv.network'+route+'</loc>')||xml.includes(base+route+'</loc>'))throw new Error('Noncanonical or unapproved route in sitemap: '+route);
   }

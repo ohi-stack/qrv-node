@@ -29,6 +29,10 @@ SESSION_TTL_MS=43200000
 
 Never commit production secrets. `QRV_PLATFORM_API_KEY`, `SESSION_SECRET`, and `ISSUER_ACCESS_CODE` are server-only.
 
+## Configuration review (manual pre-deployment gate)
+
+Run `npm run check:prod-config` inside the authorized production environment. It prints only fixed variable names and categories, never values. Read-only public operation may pass with issuer-configuration warnings; that is not issuer activation. No real credentials should be used in CI. `npm run validate:prod` includes synthetic configuration tests and compiled public-asset byte comparison against `src/web/public/`. Runtime sitemap remains server-owned with verified route-list parity. Run the existing live acceptance separately after deployment; do not rely on local CI as production evidence.
+
 ## Build / release gate
 
 ```bash
