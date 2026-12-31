@@ -407,7 +407,7 @@ export default function App() {
                 <StatusPill active>SHA-256 active</StatusPill>
                 <StatusPill>Ed25519 pending</StatusPill>
                 <StatusPill>Canonical JSON</StatusPill>
-                <StatusPill>TLS 1.3</StatusPill>
+                <StatusPill>Fail-closed verification</StatusPill>
               </div>
             </div>
             <LiveRecordCard />
