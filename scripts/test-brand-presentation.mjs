@@ -21,7 +21,7 @@ let count=0;
 async function html(path,markers,status=200){const reply=await fetch(base+path);assert.equal(reply.status,status,path); const body=await reply.text();for(const marker of markers)assert.ok(body.includes(marker),`${path} missing ${marker}`);count++;return body;}
 try {
  await wait();
- const app=readFileSync('src/web/App.jsx','utf8');assert.match(app,/\/brand\/qrv-logo-on-light\.png/);assert.match(app,/\/brand\/qrv-logo-on-dark\.png/);assert.match(app,/href="\/developers\/sdks"/);assert.match(app,/href="\/products\/asset-registration"/);count++;
+ const app=readFileSync('src/web/App.jsx','utf8');assert.match(app,/\/brand\/qrv-logo-on-light\.png/);assert.match(app,/\/brand\/qrv-logo-on-dark\.png/);assert.match(app,/href="\/developers\/sdks"/);assert.match(app,/href="\/products\/asset-registration"/);assert.doesNotMatch(app,/<StatusPill>TLS 1\.3<\/StatusPill>/);assert.match(app,/<StatusPill>Fail-closed verification<\/StatusPill>/);count++;
  for(const [path,expected] of Object.entries(assets)){const reply=await fetch(base+path);assert.equal(reply.status,200,path);assert.match(reply.headers.get('content-type')??'',/^image\//);assert.equal(createHash('sha256').update(Buffer.from(await reply.arrayBuffer())).digest('hex'),expected,path);count++;}
  const docs=await html('/docs',['<h1>QR-V documentation</h1>','QR-V Developer Documentation','docs-search','Quick Access','Protocol Flow','Why QR-V for Developers','/developers/quickstart','/api-reference','/docs/protocol','/docs/registry','/brand/concept-developer-docs.jpg','Design concept','/brand/qrv-logo-on-dark.png']);
  assert.match(docs,/action="\/docs" method="get"/);count++;
