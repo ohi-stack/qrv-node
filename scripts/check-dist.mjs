@@ -1,7 +1,13 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 for (const file of ['dist/index.html', 'dist/qrv-logo.svg', 'dist/site.webmanifest']) {
   if (!existsSync(file)) throw new Error(`Missing compiled frontend artifact: ${file}`);
+}
+
+// Vite packages the canonical active source assets; do not copy the historical root public directory.
+for (const name of ['robots.txt', 'sitemap.xml', 'site.webmanifest']) {
+  const built = 'dist/'+name, source = 'src/web/public/'+name;
+  if (!existsSync(built) || !readFileSync(built).equals(readFileSync(source))) throw new Error('Compiled public asset differs from active source: '+name);
 }
 
 if (!existsSync('dist/assets')) throw new Error('Missing compiled frontend assets directory: dist/assets');

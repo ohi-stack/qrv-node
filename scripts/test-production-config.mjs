@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import { checkProductionConfig } from './production-config-check.mjs';
+import { spawnSync } from 'node:child_process';
+
+const base = {QRV_PLATFORM_ORIGIN:'https://qrv.network',QRV_API_BASE_URL:'https://api.qrv.network/api/v1'};
+const readonly = checkProductionConfig(base);
+assert.equal(readonly.ok,true);
+assert.ok(readonly.warnings.some(x=>x.startsWith('QRV_PLATFORM_API_KEY')));
+assert.equal(checkProductionConfig({...base,QRV_PLATFORM_ORIGIN:'https://qrv.network/'}).ok,true);
+assert.equal(checkProductionConfig({}).ok,false);
+assert.equal(checkProductionConfig({...base,QRV_API_BASE_URL:'https://example.invalid/api/v1'}).ok,false);
+assert.equal(checkProductionConfig({...base,VITE_QRV_VERIFY_BASE_URL:'https://example.invalid/verify'}).ok,false);
+assert.equal(checkProductionConfig({...base,QRV_TRUSTED_PROXY_CIDRS:'0.0.0.0/0'}).ok,false);
+assert.equal(checkProductionConfig({...base,QRV_TRUSTED_PROXY_CIDRS:'127.0.0.1,::1'}).ok,true);
+assert.equal(checkProductionConfig({...base,SESSION_SECRET:'short'}).ok,false);
+const marker = 'synthetic-test-marker-not-a-real-credential';
+const rejected = checkProductionConfig({...base,DATABASE_URL:marker,STRIPE_SECRET_KEY:marker});
+assert.equal(rejected.ok,false);
+assert.ok(!JSON.stringify(rejected).includes(marker));
+const run = spawnSync(process.execPath,['scripts/production-config-check.mjs'],{env:{...base,DATABASE_URL:marker},encoding:'utf8'});
+assert.equal(run.status,1);
+assert.ok(!run.stdout.includes(marker) && !run.stderr.includes(marker));
+console.log('Production configuration checks passed (synthetic, no live secrets or requests).');
